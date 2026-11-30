@@ -1,0 +1,26 @@
+MAPA SUPREMO DA MIRA (CS2) - site para rodar no seu computador
+================================================================
+
+COMO ABRIR
+  1. Extraia o .zip (botao direito > Extrair tudo). Nao abra direto de dentro do .zip.
+  2. De dois cliques em "Mapa Supremo da Mira.html".
+  3. O site abre no navegador (Chrome, Edge ou Firefox) e ja calcula um exemplo.
+     Preencha o seu setup e clique em Calcular.
+
+Se o arquivo abrir em outro programa: botao direito > Abrir com > Chrome ou Edge.
+
+PRECISA DE INTERNET?
+  Nao. Tudo roda no seu computador: o calculo e as cores dos 7 mapas estao dentro do arquivo.
+  Com internet, o site so baixa as letras (fontes) dele. Sem internet, usa as letras do Windows.
+
+PRECISA INSTALAR ALGO?
+  Nao. Funciona em Windows, Mac e Linux, em qualquer navegador atual.
+
+O QUE TEM NA PASTA
+  Mapa Supremo da Mira.html   o site completo (o unico arquivo necessario)
+  codigo_fonte/               o codigo do calculo, separado, para quem quiser ler
+                              (o mesmo codigo ja esta dentro do arquivo .html)
+
+O site guarda o ultimo setup preenchido no proprio navegador.
+
+Feito para o video "O Mapa Supremo da Mira no CS2" - canal fbn.
