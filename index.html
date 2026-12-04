@@ -148,14 +148,30 @@ ul { padding-left: 18px; margin: 8px 0 0; }
 }
 @media (max-width: 420px) { .pequenas { grid-template-columns: repeat(2, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .progresso i { transition: none; } }
+
+.oficina > * { min-width: 0; }
+.resultados { grid-template-columns: minmax(0, 1fr); }
+/* abas */
+.abas { display: flex; gap: 6px; padding: 14px 0 0; }
+.aba { font: 600 14px var(--f-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--apagado); background: transparent; border: 1px solid var(--linha); border-radius: 6px; padding: 8px 16px; cursor: pointer; }
+.aba:hover { color: var(--tinta); border-color: var(--apagado); }
+.aba[aria-selected="true"] { color: #1a1205; background: var(--acento); border-color: var(--acento); }
+.aba .novo { font: 600 10px var(--f-mono); margin-left: 6px; padding: 1px 5px; border-radius: 3px; background: var(--bom); color: #0d1a11; vertical-align: 2px; }
+.aba[aria-selected="true"] .novo { background: #1a1205; color: var(--acento); }
+.aba:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 </style>
 </head>
 <body>
 <div class="envolve">
   <header class="topo">
     <span class="marca">Futuro Boss · Laboratório da mira · CS2</span>
-    <span class="selo" title="Os fundos dos mapas ainda são sintéticos">v0.8 · os 7 mapas do pool atual, com as capturas do jogo (155 posições)</span>
+    <span class="selo">v0.9 · 7 mapas do pool atual (155 posições) · nova aba Resolução</span>
   </header>
+  <nav class="abas" role="tablist" aria-label="Seções do site">
+    <button type="button" class="aba" role="tab" id="tab-mira" aria-selected="true" aria-controls="aba-mira">Mira</button>
+    <button type="button" class="aba" role="tab" id="tab-resolucao" aria-selected="false" aria-controls="aba-resolucao">Resolução<span class="novo">NOVO</span></button>
+  </nav>
+  <div id="aba-mira">
 
   <div class="heroi">
     <div>
@@ -241,7 +257,7 @@ ul { padding-left: 18px; margin: 8px 0 0; }
             </label>
           </div>
           <label for="hz">Taxa de atualização
-            <select id="hz"><option value="60">60 Hz</option><option value="144">144 Hz</option><option value="240">240 Hz</option><option value="280" selected>280 Hz</option><option value="360">360 Hz ou mais</option></select>
+            <select id="hz"><option value="60">60 Hz</option><option value="144">144 Hz</option><option value="200">200 Hz</option><option value="240">240 Hz</option><option value="280" selected>280 Hz</option><option value="360">360 Hz ou mais</option></select>
           </label>
         </fieldset>
 
@@ -363,6 +379,126 @@ ul { padding-left: 18px; margin: 8px 0 0; }
       <div class="cartao"><h3>Armas</h3><ul class="apagado"><li>O ponto da AUG e da SG 553 fica cerca de 1 px à direita e 1 px abaixo do centro em todas as escalas (medido). Não há comando que corrija.</li><li>Imprecisão na luneta: com ela ligada, o centro fica vazado em uns 9 px. Para jogar, desligada. A linha da luneta de largura 2 fica no centro em tela par (medido).</li><li>Os nomes dos comandos seguem o sistema novo de setembro de 2026. Confira no console.</li></ul></div>
     </div>
   </section>
+  </div>
+  <div id="aba-resolucao" hidden>
+  <div class="heroi" style="grid-template-columns:1fr;padding-bottom:10px">
+    <div>
+      <h1>Sua resolução<br>no CS2</h1>
+      <p class="lead">Coloque o seu monitor e a resolução do jogo. A conta mostra o que ela faz com a sua visão, com o tamanho e a velocidade do inimigo na tela, com o detalhe da cabeça e com a mira. São os mesmos números do vídeo "Sua resolução está ERRADA no CS2".</p>
+    </div>
+  </div>
+
+  <section id="resolucao" style="border-top:0;padding-top:6px">
+    <div class="oficina">
+      <form class="controles" id="r-form" novalidate>
+        <fieldset>
+          <legend>Monitor</legend>
+          <label for="r-mon">Resolução do monitor
+            <select id="r-mon">
+              <option value="1920x1080" selected>1920 × 1080 (16:9)</option>
+              <option value="2560x1440">2560 × 1440 (16:9)</option>
+              <option value="3840x2160">3840 × 2160 (16:9)</option>
+              <option value="1920x1200">1920 × 1200 (16:10)</option>
+              <option value="custom">Personalizado</option>
+            </select>
+          </label>
+          <div class="dupla" id="r-mon-custom" hidden>
+            <label for="r-mon-w">Largura<input type="number" id="r-mon-w" min="640" max="7680" value="1920"></label>
+            <label for="r-mon-h">Altura<input type="number" id="r-mon-h" min="480" max="4320" value="1080"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Jogo</legend>
+          <label for="r-res">Resolução do jogo
+            <select id="r-res">
+              <optgroup label="16:9">
+                <option value="2560x1440">2560 × 1440</option>
+                <option value="1920x1080">1920 × 1080</option>
+                <option value="1600x900">1600 × 900</option>
+                <option value="1280x720">1280 × 720</option>
+              </optgroup>
+              <optgroup label="16:10">
+                <option value="1920x1200">1920 × 1200</option>
+                <option value="1728x1080">1728 × 1080 (customizada)</option>
+                <option value="1680x1050">1680 × 1050</option>
+                <option value="1440x900">1440 × 900</option>
+                <option value="1280x800">1280 × 800</option>
+              </optgroup>
+              <optgroup label="4:3">
+                <option value="1920x1440">1920 × 1440</option>
+                <option value="1440x1080">1440 × 1080 (customizada)</option>
+                <option value="1280x960" selected>1280 × 960</option>
+                <option value="1152x864">1152 × 864</option>
+                <option value="1024x768">1024 × 768</option>
+                <option value="800x600">800 × 600</option>
+              </optgroup>
+              <optgroup label="5:4">
+                <option value="1350x1080">1350 × 1080 (customizada)</option>
+                <option value="1280x1024">1280 × 1024</option>
+              </optgroup>
+              <optgroup label="Proporção torta">
+                <option value="1366x768">1366 × 768</option>
+                <option value="1360x768">1360 × 768</option>
+              </optgroup>
+              <optgroup label="Ímpares">
+                <option value="1279x959">1279 × 959</option>
+                <option value="1919x1079">1919 × 1079</option>
+              </optgroup>
+              <option value="custom">Personalizada</option>
+            </select>
+          </label>
+          <div class="dupla" id="r-res-custom" hidden>
+            <label for="r-res-w">Largura<input type="number" id="r-res-w" min="320" max="7680" value="1280"></label>
+            <label for="r-res-h">Altura<input type="number" id="r-res-h" min="240" max="4320" value="960"></label>
+          </div>
+          <div>
+            <span style="font-size:13px;color:var(--apagado)">Modo de tela</span>
+            <div class="seg" role="radiogroup" aria-label="Modo de tela">
+              <input type="radio" name="r-modo" id="r-modo-e" value="esticada" checked><label for="r-modo-e">Esticada</label>
+              <input type="radio" name="r-modo" id="r-modo-b" value="barras"><label for="r-modo-b">Barras pretas</label>
+            </div>
+            <span class="dica">Se a proporção do jogo for a mesma do monitor, os dois modos dão no mesmo.</span>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Comparar com</legend>
+          <div class="chips" id="r-atalhos" role="group" aria-label="Resoluções do vídeo"></div>
+          <span class="dica">As 5 finalistas do vídeo, para clicar e comparar.</span>
+        </fieldset>
+      </form>
+
+      <div class="resultados" aria-live="polite">
+        <div class="cartao" id="r-veredito"></div>
+        <div class="cartao">
+          <div class="rotulo">O que ela faz no seu monitor</div>
+          <div class="pequenas" id="r-numeros"></div>
+          <p class="dica" style="margin-top:10px" id="r-numeros-dica"></p>
+        </div>
+        <div class="cartao">
+          <div class="cab-secao" style="margin:0 0 8px"><h3>A visão dos lados</h3><span class="dica">O CS2 trava a visão vertical em 73,74°. A horizontal sai da proporção.</span></div>
+          <div id="r-visao"></div>
+        </div>
+        <div class="cartao" id="r-nitidez"></div>
+        <div class="cartao">
+          <div class="cab-secao" style="margin:0 0 8px"><h3>A cabeça a 45 m</h3><span class="dica">Quantos pixels desenham a cabeça. 1 quadrado = 1 pixel do jogo.</span></div>
+          <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end" id="r-cabecas"></div>
+          <p class="dica" style="margin-top:10px">Estimativa pela altura da resolução: 14,7 px a 15 m, 7,4 px a 30 m e 4,6 px a 45 m em 1080 linhas. Nas prints do vídeo, as duas resoluções de 1080 linhas deram 4,4 e 4,9 px a 45 m: a essa distância o serrilhado muda a conta em meio pixel.</p>
+        </div>
+        <div class="cartao" id="r-mira"></div>
+        <div class="cartao">
+          <div class="cab-secao" style="margin:0 0 6px"><h3>Comparada com as do vídeo</h3><span class="dica">FPS medido no PC do vídeo: RTX 3060 12 GB, Ryzen 9 5900X, todas medidas no mesmo dia, uma atrás da outra. Nitidez medida nas prints do vídeo esticadas para um monitor 1920 × 1080.</span></div>
+          <div class="tabela-rola">
+            <table class="tabela" id="r-tabela">
+              <thead><tr><th>Resolução</th><th class="num">Visão</th><th class="num">Engorda</th><th class="num">Cabeça 45 m</th><th class="num">Pixels</th><th class="num">FPS · 1% low</th><th class="num">Nitidez H · V</th><th>No vídeo</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="dica" style="margin-top:8px">Engorda e pixels comparados com a 1920 × 1080 nativa num monitor 16:9. No PC do vídeo o processador segurava o FPS: cortar 41% dos pixels rendeu só 12%. Com placa de vídeo fraca, as resoluções menores ganham mais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
 </div>
 
 <script id="modelo">
@@ -1195,6 +1331,194 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
   var salvo = null; try { salvo = JSON.parse(localStorage.getItem("mapa-supremo-cfg") || "null"); } catch (e) { }
   aplicarCfg(salvo || SETUP_VIDEO);
   rodarVideo().then(rodarVoce);
+})();
+</script>
+<script id="aba-resolucao-js">
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  // ---------- abas ----------
+  var abas = { mira: $("aba-mira"), resolucao: $("aba-resolucao") };
+  function abrir(qual, foco) {
+    Object.keys(abas).forEach(function (k) {
+      abas[k].hidden = k !== qual;
+      var b = $("tab-" + k); b.setAttribute("aria-selected", k === qual ? "true" : "false");
+    });
+    if (foco) $("tab-" + qual).focus();
+    if (qual === "resolucao") atualizar();
+  }
+  $("tab-mira").addEventListener("click", function () { abrir("mira"); try { history.replaceState(null, "", "#mira"); } catch (e) { } });
+  $("tab-resolucao").addEventListener("click", function () { abrir("resolucao"); try { history.replaceState(null, "", "#resolucao"); } catch (e) { } });
+  window.addEventListener("hashchange", function () { if (location.hash === "#resolucao") abrir("resolucao"); else if (location.hash === "#mira") abrir("mira"); });
+
+  // ---------- modelo ----------
+  var T = 0.75;                      // tan(73,74° / 2): o CS2 trava a visão vertical
+  var CAB = { 15: 14.7, 30: 7.4, 45: 4.6 }; // px da cabeça em 1080 linhas
+  var NIT = { "1920x1080": "100 · 100%", "1680x1050": "70 · 77%", "1440x1080": "68 · 99%", "1280x960": "59 · 76%", "1280x1024": "59 · 80%" };
+  var FPS = { "1920x1080": [342, 148], "1728x1080": [334, 141], "1680x1050": [366, 150], "1440x1080": [380, 155], "1350x1080": [372, 148], "1280x960": [406, 157], "1024x768": [426, 157] };
+  var LISTA = [
+    { w: 1920, h: 1080, papel: "Finalista" }, { w: 1728, h: 1080, papel: "Finalista" },
+    { w: 1440, h: 1080, papel: "Vencedora" }, { w: 1350, h: 1080, papel: "Finalista" }, { w: 1280, h: 960, papel: "Finalista (controle)" },
+    { w: 1680, h: 1050, papel: "Corte 4" }, { w: 1280, h: 1024, papel: "Corte 4" }, { w: 1024, h: 768, papel: "Corte 3" }, { w: 1366, h: 768, papel: "Corte 2" }, { w: 1279, h: 959, papel: "Corte 1" }
+  ];
+  function graus(r) { return r * 180 / Math.PI; }
+  function hfov(w, h) { return graus(2 * Math.atan(T * w / h)); }
+  function fmt(n, d) { return n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function calc(w, h, mw, mh, modo) {
+    var asp = w / h, masp = mw / mh, mesma = Math.abs(asp - masp) < 0.005;
+    var estica = (modo === "esticada" && !mesma) ? masp / asp : 1;
+    return {
+      mw: mw, mh: mh, w: w, h: h, asp: asp, masp: masp, mesma: mesma, modo: mesma ? "nativa" : modo,
+      visao: hfov(w, h), visaoMon: hfov(mw, mh), visao169: hfov(16, 9),
+      estica: estica, engorda169: (modo === "esticada" && !mesma) ? (16 / 9) / asp : (mesma ? masp / (16 / 9) : 1),
+      pxGrau: h / (2 * T) * Math.PI / 180,
+      pixels: w * h / (1920 * 1080),
+      cab: { 15: CAB[15] * h / 1080, 30: CAB[30] * h / 1080, 45: CAB[45] * h / 1080 },
+      impar: (w % 2) || (h % 2), wImpar: w % 2, hImpar: h % 2,
+      erroMrad: 0.5 * 2 * T / h * 1000
+    };
+  }
+  function nomeAsp(w, h) {
+    var a = w / h;
+    var tab = [[16 / 9, "16:9"], [16 / 10, "16:10"], [4 / 3, "4:3"], [5 / 4, "5:4"], [21 / 9, "21:9"], [64 / 27, "21:9"]];
+    var ex = [[16, 9], [16, 10], [4, 3], [5, 4], [21, 9], [64, 27]];
+    for (var j = 0; j < ex.length; j++) if (w * ex[j][1] === h * ex[j][0]) return ex[j][0] === 64 ? "21:9" : ex[j][0] + ":" + ex[j][1];
+    for (var i = 0; i < tab.length; i++) if (Math.abs(a - tab[i][0]) < 0.0005) return tab[i][1];
+    return fmt(a, 2) + ":1";
+  }
+  function veredito(r) {
+    var EXATAS = [[16, 9, "16:9"], [16, 10, "16:10"], [4, 3, "4:3"], [5, 4, "5:4"]];
+    var prop = null; EXATAS.forEach(function (e) { if (r.w * e[1] === r.h * e[0]) prop = e; });
+    if (!prop && r.w * r.mh === r.h * r.mw) { var g = (function mdc(x, y) { return y ? mdc(y, x % y) : x; })(r.w, r.h); prop = [r.w / g, r.h / g, nomeAsp(r.w, r.h)]; }
+    if (r.impar) return ["ELIMINADA · CORTE 1", "torta", "Resolução ímpar. O jogo desenha a mira como se a tela fosse par, então " + (r.wImpar && r.hImpar ? "nos dois eixos" : r.wImpar ? "na horizontal" : "na vertical") + " nenhuma espessura acerta o centro: a espessura 1 fica 1 px fora e a 2 fica 0,5 px fora. Use uma resolução par."];
+    if (!prop) {
+      var perto = EXATAS.reduce(function (m, e) { var d = Math.abs(r.w / r.h - e[0] / e[1]) / (e[0] / e[1]); return d < m[0] ? [d, e] : m; }, [9, null]);
+      return ["ELIMINADA · CORTE 2", "torta", "A proporção não é exata (" + fmt(r.w / r.h, 3) + "). A mais próxima é " + perto[1][2] + ", e a diferença deixa a imagem " + fmt(perto[0] * 100, 2) + "% deformada sem você perceber. Use uma das quatro exatas: 16:9, 16:10, 4:3 ou 5:4."];
+    }
+    var asp = prop[2];
+    if (r.h < 960) return ["ELIMINADA · CORTE 3", "torta", "Menos de 960 linhas. A cabeça a 45 m fica com uns " + fmt(r.cab[45], 1) + " pixels e, se a mira estiver torta, cada pixel de erro cobre um pedaço maior do mapa. Suba para 960 linhas ou mais."];
+    var alvoW = r.mh * prop[0] / prop[1];
+    var temCheia = r.h < r.mh && Math.abs(alvoW - Math.round(alvoW)) < 1e-9 && Math.round(alvoW) % 2 === 0 && alvoW <= r.mw * 2;
+    if (asp === "4:3" && r.h === 960 && r.mh === 1080) return ["FINALISTA · CONTROLE", "ok", "A dos pros. Mesma visão e engordamento da 1440 × 1080, mas com 960 linhas: a cabeça tem menos pixels e a imagem borra nos dois sentidos no monitor. Vale a pena se a sua placa de vídeo for o limite do FPS."];
+    if (temCheia) return ["ELIMINADA · CORTE 4", "torta", "Na mesma proporção existe a " + Math.round(alvoW) + " × " + r.mh + ": mesma visão, mesmo engordamento, mais detalhe e cada linha do jogo cai numa linha do monitor. Crie ela no painel da placa de vídeo, com o Hz do monitor."];
+    if (asp === "4:3" && r.modo === "barras") return ["FINALISTA · SEM ESTICAR", "ok", "Barras pretas: a mesma visão do 4:3 esticado (90°), mas o boneco não engorda nem corre mais rápido na tela."];
+    if (asp === "4:3") return ["A VENCEDORA DO VÍDEO", "ok", "Mesma visão e mesmo engordamento da 1280 × 960 dos pros, com o detalhe de " + r.h + " linhas e nenhuma linha borrada na vertical. No PC do vídeo ela ficou só uns 6% atrás da 1280 × 960 na média e empatou nos momentos pesados (1% low)."];
+    if (asp === "16:10") return ["FINALISTA · O MEIO-TERMO", "ok", "Fica entre o 16:9 e o 4:3: " + fmt(r.visao, 1) + "° de visão" + (r.estica > 1.005 ? " e o boneco " + fmt((r.estica - 1) * 100, 0) + "% mais largo" : "") + ". Perde pouco dos lados e engorda pouco."];
+    if (asp === "5:4") return ["FINALISTA · A MAIS GORDA", "ok", "O boneco mais largo de todas" + (r.estica > 1.005 ? " (" + fmt(r.estica, 2) + "×)" : "") + ", mas a menor visão: " + fmt(r.visao, 1) + "°. Também corre mais rápido pela tela."];
+    return ["FINALISTA · VÊ TUDO", "ok", "A maior visão das finalistas: " + fmt(r.visao, 1) + "°. O boneco não engorda, a imagem é a mais nítida e é a que mais pesa no FPS."];
+  }
+
+  // ---------- leitura ----------
+  function lerWH(sel, cw, ch) {
+    var v = $(sel).value;
+    if (v === "custom") return [Math.max(320, parseInt($(cw).value, 10) || 0), Math.max(240, parseInt($(ch).value, 10) || 0)];
+    var p = v.split("x"); return [+p[0], +p[1]];
+  }
+  function modo() { return document.querySelector('input[name="r-modo"]:checked').value; }
+  // ---------- desenho ----------
+  function cabeca(px, rotulo, destaque) {
+    var Z = 18, N = Math.max(4, Math.ceil(px) + 2), c = document.createElement("canvas");
+    c.width = N * Z; c.height = N * Z; c.style.width = (N * Z) + "px"; c.style.height = (N * Z) + "px";
+    c.style.imageRendering = "pixelated"; c.style.border = "1px solid var(--linha)"; c.style.borderRadius = "4px";
+    c.setAttribute("aria-label", "Cabeça desenhada com " + fmt(px, 1) + " pixels de altura");
+    var g = c.getContext("2d"), cx = N / 2, cy = N / 2, r = px / 2, S = 6;
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      var dentro = 0;
+      for (var sy = 0; sy < S; sy++) for (var sx = 0; sx < S; sx++) {
+        var dx = x + (sx + 0.5) / S - cx, dy = y + (sy + 0.5) / S - cy; if (dx * dx + dy * dy <= r * r) dentro++;
+      }
+      var k = dentro / (S * S), bg = [176, 160, 132], fg = [40, 34, 30];
+      g.fillStyle = "rgb(" + bg.map(function (b, i) { return Math.round(b + (fg[i] - b) * k); }).join(",") + ")";
+      g.fillRect(x * Z, y * Z, Z, Z);
+    }
+    g.strokeStyle = "rgba(0,0,0,0.35)"; g.lineWidth = 1;
+    for (var i = 1; i < N; i++) { g.beginPath(); g.moveTo(i * Z + 0.5, 0); g.lineTo(i * Z + 0.5, N * Z); g.stroke(); g.beginPath(); g.moveTo(0, i * Z + 0.5); g.lineTo(N * Z, i * Z + 0.5); g.stroke(); }
+    var d = document.createElement("div"); d.style.display = "grid"; d.style.gap = "6px"; d.style.justifyItems = "start";
+    d.appendChild(c);
+    var t = document.createElement("div"); t.className = "mono"; t.style.fontSize = "12px";
+    t.innerHTML = '<b style="font-family:var(--f-display);font-size:18px;color:' + (destaque ? "var(--acento)" : "var(--tinta)") + '">' + fmt(px, 1) + ' px</b><br><span class="apagado">' + rotulo + "</span>";
+    d.appendChild(t); return d;
+  }
+  function visaoSVG(r) {
+    var maxv = Math.max(r.visao, r.visaoMon, 106.3) + 4, W = 640, H = 96, esc = W / maxv, cx = W / 2;
+    function x(a) { return cx + a * esc; }
+    var v = r.visao / 2, m = r.visaoMon / 2, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Visão horizontal de ' + fmt(r.visao, 1) + ' graus contra ' + fmt(r.visaoMon, 1) + ' graus da nativa do monitor" style="max-width:640px;display:block">';
+    s += '<rect x="' + x(-m) + '" y="18" width="' + (2 * m * esc) + '" height="34" rx="3" fill="#2a2f34"/>';
+    if (r.visao < r.visaoMon) {
+      s += '<rect x="' + x(-m) + '" y="18" width="' + ((m - v) * esc) + '" height="34" fill="rgba(255,70,60,0.55)"/>';
+      s += '<rect x="' + x(v) + '" y="18" width="' + ((m - v) * esc) + '" height="34" fill="rgba(255,70,60,0.55)"/>';
+    }
+    s += '<rect x="' + x(-v) + '" y="18" width="' + (2 * v * esc) + '" height="34" rx="3" fill="none" stroke="#ff8a1f" stroke-width="3"/>';
+    s += '<line x1="' + cx + '" y1="12" x2="' + cx + '" y2="58" stroke="#ecebe6" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    s += '<text x="' + cx + '" y="78" fill="#ecebe6" font-family="JetBrains Mono,monospace" font-size="13" text-anchor="middle">' + fmt(r.visao, 1) + '° de visão</text>';
+    if (r.visao < r.visaoMon - 0.05) s += '<text x="' + x(-(m + v) / 2) + '" y="10" fill="#ff8a7a" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">−' + fmt(m - v, 1) + '°</text><text x="' + x((m + v) / 2) + '" y="10" fill="#ff8a7a" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">−' + fmt(m - v, 1) + '°</text>';
+    s += '</svg>';
+    var txt = r.visao < r.visaoMon - 0.05 ? "Em relação à resolução nativa do seu monitor (" + fmt(r.visaoMon, 1) + "°), você perde " + fmt(m - v, 1) + "° de cada lado. No meio da tela, onde você mira, não muda nada: o que sai é o canto do olho." : (r.visao > r.visaoMon + 0.05 ? "Você vê " + fmt(v - m, 1) + "° a mais de cada lado que a resolução nativa do seu monitor (" + fmt(r.visaoMon, 1) + "°), mas tudo fica espremido na mesma largura de tela." : "Você vê o mesmo que a resolução nativa do seu monitor.");
+    return s + '<p class="dica" style="margin-top:6px">' + txt + "</p>";
+  }
+  function atualizar() {
+    var mon = lerWH("r-mon", "r-mon-w", "r-mon-h"), res = lerWH("r-res", "r-res-w", "r-res-h"), md = modo();
+    $("r-mon-custom").hidden = $("r-mon").value !== "custom"; $("r-res-custom").hidden = $("r-res").value !== "custom";
+    var r = calc(res[0], res[1], mon[0], mon[1], md), v = veredito(r);
+    $("r-veredito").innerHTML = '<div class="rotulo">' + r.w + " × " + r.h + " · " + nomeAsp(r.w, r.h) + " · " + (r.modo === "nativa" ? (r.w === r.mw && r.h === r.mh ? "nativa do monitor" : "mesma proporção do monitor") : r.modo) + '</div><div style="margin-top:10px"><span class="selo-centro ' + v[1] + '">' + v[0] + '</span></div><p style="margin-top:10px">' + v[2] + "</p>";
+    var eng = r.estica, pq = [
+      [fmt(r.visao, 1) + "°", "visão horizontal"],
+      [fmt(eng, 2) + "×", eng > 1.005 ? "mais largo e mais rápido na tela" : eng < 0.995 ? "mais fino na tela" : "boneco sem esticar"],
+      [fmt(r.pxGrau, 1), "pixels por grau no centro"],
+      [fmt(r.pixels * 100, 0) + "%", "dos pixels da 1080p"]
+    ];
+    $("r-numeros").innerHTML = pq.map(function (p) { return "<div><b class=\"num\">" + p[0] + "</b><span>" + p[1] + "</span></div>"; }).join("");
+    $("r-numeros-dica").textContent = eng > 1.005 ? "Esticada no seu monitor, a imagem fica " + fmt((eng - 1) * 100, 0) + "% mais larga. O boneco não fica mais alto: ele engorda, e pelo mesmo motivo passa " + fmt((eng - 1) * 100, 0) + "% mais rápido pela tela." : (eng < 0.995 ? "Espremida no seu monitor, a imagem fica " + fmt((1 - eng) * 100, 0) + "% mais estreita. O boneco emagrece, e pelo mesmo motivo passa " + fmt((1 - eng) * 100, 0) + "% mais devagar pela tela." : "Sem esticar: o boneco tem a mesma largura e a mesma velocidade na tela que na resolução nativa do monitor.");
+    $("r-visao").innerHTML = visaoSVG(r);
+    var sx, sy;
+    if (r.modo === "barras") { sx = sy = Math.min(mon[0] / r.w, mon[1] / r.h); } else { sx = mon[0] / r.w; sy = mon[1] / r.h; }
+    var inteiro = function (v) { return Math.abs(v - Math.round(v)) < 0.001; };
+    var nt, sl, cl;
+    if (Math.abs(sx - 1) < 0.001 && Math.abs(sy - 1) < 0.001) { sl = "SEM INTERPOLAÇÃO"; cl = "ok"; nt = "Cada pixel do jogo é um pixel do monitor. É a imagem mais nítida possível."; }
+    else if (inteiro(sx) && inteiro(sy)) { sl = "ESCALA INTEIRA"; cl = "ok"; nt = "Cada pixel do jogo vira um bloco exato de pixels do monitor: fica mais serrilhado, mas não borra."; }
+    else if (inteiro(sy)) { sl = "VERTICAL EXATA"; cl = "ok"; nt = "Na vertical, cada linha do jogo cai numa linha do monitor. Só a horizontal é esticada " + fmt(sx, 2) + "× e fica mais suave."; }
+    else if (inteiro(sx)) { sl = "HORIZONTAL EXATA"; cl = "ok"; nt = "Na horizontal a conta fecha; a vertical é esticada " + fmt(sy, 3) + "× e fica mais suave."; }
+    else { sl = "BORRA NOS DOIS SENTIDOS"; cl = "torta"; nt = "O monitor (ou a placa de vídeo) estica " + fmt(sx, 3) + "× na horizontal e " + fmt(sy, 3) + "× na vertical. Como a conta não fecha, ele inventa pixels nas bordas e a imagem fica mais borrada."; }
+    $("r-nitidez").innerHTML = '<div class="cab-secao" style="margin:0 0 8px"><h3>A nitidez no seu monitor</h3><span class="dica">O monitor tem um número fixo de pixels. Fora da resolução nativa, a imagem é esticada.</span></div><div><span class="selo-centro ' + cl + '">' + sl + '</span></div><p style="margin-top:10px">' + nt + '</p><p class="dica" style="margin-top:6px">Esticamento: ' + fmt(sx, 3) + '× na horizontal e ' + fmt(sy, 3) + '× na vertical. O atraso para esticar a imagem existe, mas fica abaixo de 1 ms.</p>';
+    var cb = $("r-cabecas"); cb.innerHTML = "";
+    cb.appendChild(cabeca(r.cab[45], r.w + " × " + r.h + " · a sua", true));
+    if (r.h !== 1080) cb.appendChild(cabeca(CAB[45], "1080 linhas", false));
+    if (r.h !== 960) cb.appendChild(cabeca(CAB[45] * 960 / 1080, "960 linhas", false));
+    var mi = r.impar
+      ? '<div class="rotulo">A mira</div><div style="margin-top:10px"><span class="selo-centro torta">NENHUMA ESPESSURA NO CENTRO</span></div><p style="margin-top:10px">Com ' + (r.wImpar ? "largura" : "") + (r.wImpar && r.hImpar ? " e " : "") + (r.hImpar ? "altura" : "") + " ímpar, a espessura 1 fica 1 px fora do centro e a 2 fica 0,5 px fora. Isso é " + fmt(r.erroMrad * 2, 2) + " e " + fmt(r.erroMrad, 2) + " miliradianos de erro.</p>"
+      : '<div class="rotulo">A mira</div><div style="margin-top:10px"><span class="selo-centro ok">ESPESSURA 2 NO CENTRO</span></div><p style="margin-top:10px">Resolução par: o centro da tela cai na quina entre 4 pixels. A espessura 2, sem meio contorno, fica exatamente nele. A espessura 1 fica 0,5 px torta, um erro de ' + fmt(r.erroMrad, 2) + " miliradianos nesta resolução.</p>";
+    $("r-mira").innerHTML = mi + '<p class="dica" style="margin-top:6px">Para escolher a cor da mira para essa resolução, use a aba "Mira".</p>';
+    var linhas = LISTA.map(function (l) { return { l: l, c: calc(l.w, l.h, 1920, 1080, "esticada"), sua: false }; });
+    var achou = LISTA.some(function (l) { return l.w === r.w && l.h === r.h; });
+    var sua = calc(r.w, r.h, 1920, 1080, md);
+    if (!achou) linhas.push({ l: { w: r.w, h: r.h, papel: "—" }, c: sua, sua: true });
+    $("r-tabela").querySelector("tbody").innerHTML = linhas.map(function (o) {
+      var c = o.c, k = c.w + "x" + c.h, f = FPS[k], minha = o.sua || (c.w === r.w && c.h === r.h);
+      return '<tr' + (minha ? ' style="box-shadow:inset 3px 0 0 var(--acento)"' : "") + "><td>" + c.w + " × " + c.h + (minha ? ' <span class="apagado">· a sua</span>' : "") + '</td><td class="num">' + fmt(c.visao, 1) + '°</td><td class="num">' + fmt(c.estica, 2) + '×</td><td class="num">' + fmt(c.cab[45], 1) + ' px</td><td class="num">' + fmt(c.pixels * 100, 0) + '%</td><td class="num">' + (f ? f[0] + " · " + f[1] : "—") + '</td><td class="num">' + (NIT[k] || "—") + "</td><td>" + (o.l.papel === "Vencedora" ? '<span class="selo-centro ok">Vencedora</span>' : o.l.papel) + "</td></tr>";
+    }).join("");
+    try { localStorage.setItem("mapa-supremo-res", JSON.stringify({ mon: $("r-mon").value, mw: $("r-mon-w").value, mh: $("r-mon-h").value, res: $("r-res").value, rw: $("r-res-w").value, rh: $("r-res-h").value, modo: md })); } catch (e) { }
+    marcarAtalhos();
+  }
+  // atalhos
+  var AT = ["1920x1080", "1728x1080", "1440x1080", "1350x1080", "1280x960"];
+  AT.forEach(function (v) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = v.replace("x", " × "); b.dataset.v = v;
+    b.addEventListener("click", function () { $("r-res").value = v; document.getElementById("r-modo-e").checked = true; atualizar(); });
+    $("r-atalhos").appendChild(b);
+  });
+  function marcarAtalhos() { Array.prototype.forEach.call($("r-atalhos").children, function (b) { b.setAttribute("aria-pressed", b.dataset.v === $("r-res").value ? "true" : "false"); }); }
+  ["r-mon", "r-res"].forEach(function (id) { $(id).addEventListener("change", atualizar); });
+  ["r-mon-w", "r-mon-h", "r-res-w", "r-res-h"].forEach(function (id) { $(id).addEventListener("input", atualizar); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="r-modo"]'), function (i) { i.addEventListener("change", atualizar); });
+  $("r-form").addEventListener("submit", function (e) { e.preventDefault(); });
+  try {
+    var s = JSON.parse(localStorage.getItem("mapa-supremo-res") || "null");
+    if (s) { $("r-mon").value = s.mon; $("r-mon-w").value = s.mw; $("r-mon-h").value = s.mh; $("r-res").value = s.res; $("r-res-w").value = s.rw; $("r-res-h").value = s.rh; var m = document.querySelector('input[name="r-modo"][value="' + s.modo + '"]'); if (m) m.checked = true; }
+  } catch (e) { }
+  if ($("r-mon").selectedIndex < 0) $("r-mon").value = "1920x1080";
+  if ($("r-res").selectedIndex < 0) $("r-res").value = "1280x960";
+  atualizar();
+  if (location.hash === "#resolucao") abrir("resolucao");
 })();
 </script>
 </body>
