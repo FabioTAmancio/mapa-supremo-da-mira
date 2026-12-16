@@ -165,11 +165,12 @@ ul { padding-left: 18px; margin: 8px 0 0; }
 <div class="envolve">
   <header class="topo">
     <span class="marca">Futuro Boss · Laboratório da mira · CS2</span>
-    <span class="selo">v0.9 · 7 mapas do pool atual (155 posições) · nova aba Resolução</span>
+    <span class="selo">v0.9 · 7 mapas do pool atual (155 posições) · nova aba Sensibilidade</span>
   </header>
   <nav class="abas" role="tablist" aria-label="Seções do site">
     <button type="button" class="aba" role="tab" id="tab-mira" aria-selected="true" aria-controls="aba-mira">Mira</button>
-    <button type="button" class="aba" role="tab" id="tab-resolucao" aria-selected="false" aria-controls="aba-resolucao">Resolução<span class="novo">NOVO</span></button>
+    <button type="button" class="aba" role="tab" id="tab-resolucao" aria-selected="false" aria-controls="aba-resolucao">Resolução</button>
+    <button type="button" class="aba" role="tab" id="tab-sensi" aria-selected="false" aria-controls="aba-sensi">Sensibilidade<span class="novo">NOVO</span></button>
   </nav>
   <div id="aba-mira">
 
@@ -494,6 +495,95 @@ ul { padding-left: 18px; margin: 8px 0 0; }
             </table>
           </div>
           <p class="dica" style="margin-top:8px">Engorda e pixels comparados com a 1920 × 1080 nativa num monitor 16:9. No PC do vídeo o processador segurava o FPS: cortar 41% dos pixels rendeu só 12%. Com placa de vídeo fraca, as resoluções menores ganham mais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div id="aba-sensi" hidden>
+  <div class="heroi" style="grid-template-columns:1fr;padding-bottom:10px">
+    <div>
+      <h1>Sua sensi<br>no CS2</h1>
+      <p class="lead">Não existe um número perfeito, existe uma faixa. Coloque o seu mouse, a sua resolução e o seu mousepad: a conta passa a sua sensi pelos quatro cortes do vídeo "A sensibilidade PERFEITA do CS2 existe (eu calculei)" e mostra a sua faixa em centímetros por volta.</p>
+    </div>
+  </div>
+
+  <section id="sensi" style="border-top:0;padding-top:6px">
+    <div class="oficina">
+      <form class="controles" id="s-form" novalidate>
+        <fieldset>
+          <legend>Mouse</legend>
+          <label for="s-dpi">DPI<input type="number" id="s-dpi" min="100" max="32000" step="50" value="800"></label>
+          <div class="chips" id="s-dpis" role="group" aria-label="DPIs comuns"></div>
+          <label for="s-sens">Sensi no jogo<input type="number" id="s-sens" min="0.01" max="20" step="0.01" value="1"></label>
+          <span class="dica">A do menu do CS2 (ou o número do comando sensitivity).</span>
+        </fieldset>
+        <fieldset>
+          <legend>Jogo</legend>
+          <label for="s-res">Altura da resolução do jogo
+            <select id="s-res">
+              <option value="768">768 linhas (1024 × 768, 1366 × 768)</option>
+              <option value="900">900 linhas (1440 × 900, 1600 × 900)</option>
+              <option value="960" selected>960 linhas (1280 × 960)</option>
+              <option value="1024">1024 linhas (1280 × 1024)</option>
+              <option value="1050">1050 linhas (1680 × 1050)</option>
+              <option value="1080">1080 linhas (1440 × 1080, 1920 × 1080)</option>
+              <option value="1200">1200 linhas (1920 × 1200)</option>
+              <option value="1440">1440 linhas (2560 × 1440)</option>
+            </select>
+          </label>
+          <span class="dica">O CS2 trava a visão vertical, então o tamanho do pixel no meio da tela só depende da altura.</span>
+        </fieldset>
+        <fieldset>
+          <legend>Mesa</legend>
+          <div class="dupla">
+            <label for="s-pad">Mousepad (cm)<input type="number" id="s-pad" min="10" max="200" step="0.5" value="50"></label>
+            <label for="s-mouse">Mouse (cm)<input type="number" id="s-mouse" min="3" max="12" step="0.05" value="6.4"></label>
+          </div>
+          <span class="dica">Largura, medida na horizontal. Mouse comum: 6 a 7 cm.</span>
+        </fieldset>
+        <fieldset>
+          <legend>Sua mão</legend>
+          <label for="s-head">Ponta rápida pela mira (cm por volta)<input type="number" id="s-head" min="5" max="60" step="0.1" value="26.7"></label>
+          <label for="s-arm">Teto do braço (cm por volta)<input type="number" id="s-arm" min="20" max="200" step="1" value="60"></label>
+          <span class="dica">Os dois valores são os da mão do vídeo. Mão mais firme: ponta rápida menor. Braço mais rápido: teto maior. Na dúvida, deixe como está.</span>
+        </fieldset>
+      </form>
+
+      <div class="resultados" aria-live="polite">
+        <div class="cartao" id="s-veredito"></div>
+        <div class="cartao">
+          <div class="cab-secao" style="margin:0 0 8px"><h3>A régua</h3><span class="dica">Centímetros por volta, em escala que cresce devagar. Mais centímetros, sensi mais lenta.</span></div>
+          <div id="s-regua" style="position:relative;height:150px;margin-top:36px"></div>
+        </div>
+        <div class="cartao">
+          <div class="rotulo">Os quatro cortes</div>
+          <div class="pequenas" id="s-cortes"></div>
+          <p class="dica" style="margin-top:10px">Laranja: o corte que manda naquela ponta. Rápida: o maior dos dois primeiros. Lenta: o menor dos dois últimos.</p>
+        </div>
+        <div class="cartao">
+          <div class="cab-secao" style="margin:0 0 6px"><h3>A sensi certa em cada DPI</h3><span class="dica">O DPI não muda a faixa: muda só a sensi que você coloca no jogo para cair nela.</span></div>
+          <div class="tabela-rola">
+            <table class="tabela" id="s-tabela">
+              <thead><tr><th>DPI</th><th>Sensi na faixa</th><th>Pixel pulado</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="cartao">
+          <div class="rotulo">Para colar nos comentários do vídeo</div>
+          <pre class="mono" id="s-texto" style="white-space:pre-wrap;margin:10px 0 0;background:var(--bg);border:1px solid var(--linha);border-radius:6px;padding:10px;font-size:13px"></pre>
+          <button type="button" class="botao-sec" id="s-copiar" style="margin-top:8px">Copiar</button>
+        </div>
+        <div class="cartao">
+          <div class="cab-secao" style="margin:0 0 6px"><h3>Como a conta funciona</h3></div>
+          <ul class="apagado">
+            <li><b style="color:var(--tinta)">Centímetros por volta</b> = 41.563,6 ÷ (DPI × sensi). É o quanto você arrasta o mouse para dar uma volta inteira. É o único número que dá para comparar entre duas pessoas.</li>
+            <li><b style="color:var(--tinta)">Pixel pulado:</b> cada sinal do mouse gira 0,022° × sensi. Passou do tamanho de um pixel no meio da tela, a mira pula pixel. O tamanho do pixel usa a medição do vídeo (0,069° em 960 linhas).</li>
+            <li><b style="color:var(--tinta)">Cabeça de longe:</b> quanto mais rápida a sensi, mais pixels o mesmo tremido da mão anda. Abaixo da ponta rápida, o erro fica maior que uma cabeça no fundo do Long.</li>
+            <li><b style="color:var(--tinta)">Mousepad:</b> meia volta com uma levantada, começando com o mouse no meio: 2 × (mousepad − mouse).</li>
+            <li><b style="color:var(--tinta)">Braço:</b> virar para trás não pode demorar mais que uma reação, uns 0,25 s. No vídeo, a mão a 120 cm/s deu 60 cm por volta.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -1338,7 +1428,7 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   // ---------- abas ----------
-  var abas = { mira: $("aba-mira"), resolucao: $("aba-resolucao") };
+  var abas = { mira: $("aba-mira"), resolucao: $("aba-resolucao"), sensi: $("aba-sensi") };
   function abrir(qual, foco) {
     Object.keys(abas).forEach(function (k) {
       abas[k].hidden = k !== qual;
@@ -1346,10 +1436,12 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
     });
     if (foco) $("tab-" + qual).focus();
     if (qual === "resolucao") atualizar();
+    if (qual === "sensi" && window.atualizarSensi) window.atualizarSensi();
   }
   $("tab-mira").addEventListener("click", function () { abrir("mira"); try { history.replaceState(null, "", "#mira"); } catch (e) { } });
   $("tab-resolucao").addEventListener("click", function () { abrir("resolucao"); try { history.replaceState(null, "", "#resolucao"); } catch (e) { } });
-  window.addEventListener("hashchange", function () { if (location.hash === "#resolucao") abrir("resolucao"); else if (location.hash === "#mira") abrir("mira"); });
+  $("tab-sensi").addEventListener("click", function () { abrir("sensi"); try { history.replaceState(null, "", "#sensi"); } catch (e) { } });
+  window.addEventListener("hashchange", function () { if (location.hash === "#resolucao") abrir("resolucao"); else if (location.hash === "#sensi") abrir("sensi"); else if (location.hash === "#mira") abrir("mira"); });
 
   // ---------- modelo ----------
   var T = 0.75;                      // tan(73,74° / 2): o CS2 trava a visão vertical
@@ -1519,6 +1611,65 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
   if ($("r-res").selectedIndex < 0) $("r-res").value = "1280x960";
   atualizar();
   if (location.hash === "#resolucao") abrir("resolucao");
+  if (location.hash === "#sensi") abrir("sensi");
+})();
+</script>
+<script id="aba-sensi-js">
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var K = 41563.6, CAL = 0.069 / 0.0895, T = 0.75, LO = 8, HI = 160;
+  function fmt(n, d) { return n.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: d }); }
+  function num(id, def) { var v = parseFloat(String($(id).value).replace(",", ".")); return v > 0 ? v : def; }
+  function X(cm) { return Math.max(0, Math.min(100, (Math.log(cm) - Math.log(LO)) / (Math.log(HI) - Math.log(LO)) * 100)); }
+  var IDS = ["s-dpi", "s-sens", "s-res", "s-pad", "s-mouse", "s-head", "s-arm"];
+  [400, 800, 1600, 3200].forEach(function (d) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = d; b.dataset.d = d;
+    b.addEventListener("click", function () { $("s-dpi").value = d; atualizar(); });
+    $("s-dpis").appendChild(b);
+  });
+  function atualizar() {
+    var dpi = num("s-dpi", 800), sens = num("s-sens", 1), h = +$("s-res").value || 960;
+    var pad = num("s-pad", 50), mouse = num("s-mouse", 6.4), head = num("s-head", 26.7), arm = num("s-arm", 60);
+    var grausPx = Math.atan(2 * T / h) * 180 / Math.PI * CAL, sMax = grausPx / 0.022;
+    var cmPix = K / (dpi * sMax), cmPad = 2 * (pad - mouse);
+    var lo = Math.max(head, cmPix), hi = Math.min(cmPad, arm), eu = K / (dpi * sens), vazia = lo > hi;
+    var porLo = cmPix > head ? "pixel" : "cabeca", porHi = cmPad < arm ? "mousepad" : "braco";
+    Array.prototype.forEach.call($("s-dpis").children, function (b) { b.setAttribute("aria-pressed", +b.dataset.d === dpi ? "true" : "false"); });
+    var v;
+    if (vazia) v = ["SEM FAIXA", "torta", "O teto (" + fmt(hi, 0) + " cm, pelo " + (porHi === "mousepad" ? "mousepad" : "braço") + ") ficou abaixo da ponta rápida (" + fmt(lo, 0) + " cm). Um mousepad mais largo ou um DPI maior abre espaço."];
+    else if (eu < lo) v = ["RÁPIDA DEMAIS", "torta", porLo === "pixel" ? "A sua sensi dá " + fmt(eu, 1) + " cm por volta e pula pixel. Suba o DPI e baixe a sensi do jogo na mesma proporção." : "A sua sensi dá " + fmt(eu, 1) + " cm por volta. Abaixo de " + fmt(lo, 0) + ", o tremido da mão fica maior que uma cabeça de longe."];
+    else if (eu > hi) v = ["LENTA DEMAIS", "torta", porHi === "mousepad" ? "A sua sensi dá " + fmt(eu, 1) + " cm por volta: meia volta não cabe no mousepad nem com uma levantada." : "A sua sensi dá " + fmt(eu, 1) + " cm por volta: virar para trás demora mais que uma reação."];
+    else v = ["DENTRO DA FAIXA", "ok", "A sua sensi dá " + fmt(eu, 1) + " cm por volta e passou nos quatro cortes. Se ela já é a sua de sempre, não mexa: trocar toda semana não deixa a mão ficar boa em nenhuma."];
+    $("s-veredito").innerHTML = '<div class="rotulo">A sua faixa</div><div class="nota" style="margin-top:8px">' + (vazia ? "—" : fmt(lo, 0) + " a " + fmt(hi, 0) + " cm") + '</div><div style="margin-top:12px"><span class="selo-centro ' + v[1] + '">' + v[0] + '</span></div><p style="margin-top:10px">' + v[2] + "</p>";
+    var linhas = [["NVIDIA: 20 a 80 cm", 20, 80, "rgba(71,194,127,0.35)", 0], ["Metade dos pros: 43 a 59 cm", 43.3, 58.7, "rgba(229,180,69,0.5)", 36], ["A sua faixa", lo, hi, "var(--acento)", 72]];
+    $("s-regua").innerHTML = linhas.map(function (l) {
+      return '<div class="dica" style="position:absolute;left:0;top:' + l[4] + 'px">' + l[0] + "</div>" + (l[1] < l[2] ? '<div style="position:absolute;top:' + (l[4] + 18) + "px;height:14px;left:" + X(l[1]) + "%;width:" + (X(l[2]) - X(l[1])) + "%;background:" + l[3] + ';border-radius:3px"></div>' : "");
+    }).join("") + [10, 20, 30, 40, 60, 80, 120].map(function (t) {
+      return '<div class="mono" style="position:absolute;bottom:0;left:' + X(t) + '%;transform:translateX(-50%);font-size:11px;color:var(--apagado)">' + t + "</div>";
+    }).join("") + '<div style="position:absolute;top:-4px;bottom:20px;left:' + X(eu) + '%;width:2px;margin-left:-1px;background:var(--tinta)"><span class="mono" style="position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;background:var(--tinta);color:var(--bg);padding:1px 6px;border-radius:3px">você: ' + fmt(eu, 0) + " cm</span></div>";
+    var cortes = [["Pixel pulado", cmPix, "sensi até " + fmt(sMax, 2), porLo === "pixel"], ["Cabeça de longe", head, "a ponta rápida da mão", porLo === "cabeca"], ["Mousepad", cmPad, "2 × (" + fmt(pad, 1) + " − " + fmt(mouse, 2) + ")", porHi === "mousepad"], ["Braço", arm, "virada em 0,25 s", porHi === "braco"]];
+    $("s-cortes").innerHTML = cortes.map(function (c) {
+      return '<div' + (c[3] ? ' style="border-color:var(--acento)"' : "") + '><span>' + c[0] + "</span><b" + (c[3] ? ' style="color:var(--acento)"' : "") + ">" + fmt(c[1], 0) + " cm</b><span>" + c[2] + "</span></div>";
+    }).join("");
+    $("s-tabela").querySelector("tbody").innerHTML = [400, 800, 1600, 3200].map(function (d) {
+      var a = K / (d * hi), b = K / (d * lo), pula = b > sMax, minha = d === dpi;
+      return "<tr" + (minha ? ' style="box-shadow:inset 3px 0 0 var(--acento)"' : "") + '><td>' + d + (minha ? ' <span class="apagado">· o seu</span>' : "") + '</td><td class="mono">' + (vazia ? "—" : fmt(a, 2) + " a " + fmt(Math.min(b, sMax), 2)) + "</td><td>" + (vazia ? "—" : pula ? '<span style="color:var(--alerta)">pula abaixo de ' + fmt(K / (d * sMax), 0) + " cm</span>" : '<span style="color:var(--bom)">não pula</span>') + "</td></tr>";
+    }).join("");
+    $("s-texto").textContent = "Minha faixa: " + (vazia ? "vazia" : fmt(lo, 0) + " a " + fmt(hi, 0) + " cm por volta") + "\nMinha sensi: " + dpi + " DPI × " + fmt(sens, 2) + " = " + fmt(eu, 0) + " cm (" + v[0].toLowerCase() + ")\nMousepad " + fmt(pad, 1) + " cm, " + h + " linhas";
+    try { var s = {}; IDS.forEach(function (k) { s[k] = $(k).value; }); localStorage.setItem("mapa-supremo-sensi", JSON.stringify(s)); } catch (e) { }
+  }
+  $("s-copiar").addEventListener("click", function () {
+    var b = this;
+    try { navigator.clipboard.writeText($("s-texto").textContent).then(function () { b.textContent = "Copiado"; setTimeout(function () { b.textContent = "Copiar"; }, 1600); }, function () { b.textContent = "Selecione e copie"; }); } catch (e) { b.textContent = "Selecione e copie"; }
+  });
+  try { var s = JSON.parse(localStorage.getItem("mapa-supremo-sensi") || "null"); if (s) IDS.forEach(function (k) { if (s[k] != null) $(k).value = s[k]; }); } catch (e) { }
+  if ($("s-res").selectedIndex < 0) $("s-res").value = "960";
+  $("s-form").addEventListener("input", atualizar);
+  $("s-form").addEventListener("change", atualizar);
+  $("s-form").addEventListener("submit", function (e) { e.preventDefault(); });
+  window.atualizarSensi = atualizar;
+  atualizar();
 })();
 </script>
 </body>
