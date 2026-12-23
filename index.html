@@ -171,6 +171,7 @@ ul { padding-left: 18px; margin: 8px 0 0; }
     <button type="button" class="aba" role="tab" id="tab-mira" aria-selected="true" aria-controls="aba-mira">Mira</button>
     <button type="button" class="aba" role="tab" id="tab-resolucao" aria-selected="false" aria-controls="aba-resolucao">Resolução</button>
     <button type="button" class="aba" role="tab" id="tab-sensi" aria-selected="false" aria-controls="aba-sensi">Sensibilidade<span class="novo">NOVO</span></button>
+    <button type="button" class="aba" role="tab" id="tab-config" aria-selected="false" aria-controls="aba-config" hidden>Config de vídeo<span class="novo">NOVO</span></button>
   </nav>
   <div id="aba-mira">
 
@@ -583,6 +584,124 @@ ul { padding-left: 18px; margin: 8px 0 0; }
             <li><b style="color:var(--tinta)">Cabeça de longe:</b> quanto mais rápida a sensi, mais pixels o mesmo tremido da mão anda. Abaixo da ponta rápida, o erro fica maior que uma cabeça no fundo do Long.</li>
             <li><b style="color:var(--tinta)">Mousepad:</b> meia volta com uma levantada, começando com o mouse no meio: 2 × (mousepad − mouse).</li>
             <li><b style="color:var(--tinta)">Braço:</b> virar para trás não pode demorar mais que uma reação, uns 0,25 s. No vídeo, a mão a 120 cm/s deu 60 cm por volta.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div id="aba-config" hidden>
+  <div class="heroi" style="grid-template-columns:1fr;padding-bottom:10px">
+    <div>
+      <h1>A config de vídeo<br>pro seu PC</h1>
+      <p class="lead">Coloque o seu processador, a sua placa de vídeo e o seu monitor. A conta usa os testes do vídeo "A MELHOR configuração de vídeo do CS2 (eu testei todas)" e monta a config que te dá o máximo de informação pelo menor custo de FPS.</p>
+    </div>
+  </div>
+
+  <section id="config" style="border-top:0;padding-top:6px">
+    <div class="oficina">
+      <form class="controles" id="c-form" novalidate>
+        <fieldset>
+          <legend>Seu PC</legend>
+          <label for="c-cpu">Processador<select id="c-cpu"></select></label>
+          <label for="c-gpu">Placa de vídeo<select id="c-gpu"></select></label>
+          <div class="dupla">
+            <label for="c-ram">Memória RAM
+              <select id="c-ram">
+                <option value="8">8 GB</option>
+                <option value="16" selected>16 GB</option>
+                <option value="32">32 GB ou mais</option>
+              </select>
+            </label>
+            <label for="c-canal">Pentes
+              <select id="c-canal">
+                <option value="2" selected>2 ou 4 (dual channel)</option>
+                <option value="1">1 só (single channel)</option>
+              </select>
+            </label>
+          </div>
+          <label class="check" for="c-note"><input type="checkbox" id="c-note"> É notebook</label>
+          <label class="check" for="c-hd"><input type="checkbox" id="c-hd"> O CS2 está num HD (não SSD)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Monitor</legend>
+          <label for="c-hz">Taxa de atualização
+            <select id="c-hz">
+              <option value="60">60 Hz</option>
+              <option value="75">75 Hz</option>
+              <option value="144">144 Hz</option>
+              <option value="165">165 Hz</option>
+              <option value="180">180 Hz</option>
+              <option value="240" selected>240 Hz</option>
+              <option value="280">280 Hz</option>
+              <option value="360">360 Hz</option>
+              <option value="480">480 Hz</option>
+              <option value="540">540 Hz</option>
+            </select>
+          </label>
+          <label class="check" for="c-sync"><input type="checkbox" id="c-sync"> G-Sync ou FreeSync ligado</label>
+          <span class="dica">No CS2: Vídeo avançado, seção Frame Pacing, linha "NVIDIA G-Sync".</span>
+        </fieldset>
+        <fieldset>
+          <legend>Jogo</legend>
+          <label for="c-res">Resolução do jogo
+            <select id="c-res">
+              <option value="1024x768">1024 × 768</option>
+              <option value="1280x960" selected>1280 × 960</option>
+              <option value="1440x1080">1440 × 1080</option>
+              <option value="1680x1050">1680 × 1050</option>
+              <option value="1920x1080">1920 × 1080</option>
+              <option value="2560x1440">2560 × 1440</option>
+              <option value="3840x2160">3840 × 2160</option>
+            </select>
+          </label>
+          <div><span class="dica">O que importa mais</span>
+            <div class="seg" id="c-modo" role="radiogroup" aria-label="Prioridade">
+              <input type="radio" name="c-modo" id="c-modo-fps" value="fps"><label for="c-modo-fps">Máximo FPS</label>
+              <input type="radio" name="c-modo" id="c-modo-custo" value="custo" checked><label for="c-modo-custo">Custo-benefício</label>
+              <input type="radio" name="c-modo" id="c-modo-visual" value="visual"><label for="c-modo-visual">Mais bonito</label>
+            </div>
+          </div>
+          <span class="dica">Nos três, as opções que mostram o inimigo ficam ligadas. Muda só o quanto de visual entra por cima.</span>
+        </fieldset>
+      </form>
+
+      <div class="resultados" aria-live="polite">
+        <div class="aviso" id="c-provisorio" hidden>Os custos de FPS ainda são estimativas. Os números medidos no vídeo entram aqui no dia em que ele sair.</div>
+        <div class="cartao" id="c-veredito"></div>
+        <div class="cartao">
+          <div class="cab-secao" style="margin:0 0 6px"><h3>A config pronta</h3><span class="dica">Na ordem do menu Vídeo avançado. Nomes como aparecem no jogo em inglês.</span></div>
+          <div class="tabela-rola">
+            <table class="tabela" id="c-tabela">
+              <thead><tr><th>Opção</th><th>Coloque</th><th>Veredito</th><th>Custo no seu PC</th><th>Por quê</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="cartao">
+          <div class="cab-secao" style="margin:0 0 8px"><h3>Seu FPS estimado</h3><span class="dica">Média e 1% low. A linha é o seu monitor.</span></div>
+          <div id="c-fps"></div>
+        </div>
+        <div class="cartao">
+          <div class="rotulo">Fora do menu de gráficos</div>
+          <ul id="c-extras"></ul>
+        </div>
+        <div class="cartao" id="c-avisos-cartao" hidden>
+          <div class="rotulo">Atenção no seu PC</div>
+          <ul id="c-avisos"></ul>
+        </div>
+        <div class="cartao">
+          <div class="rotulo">Para colar nos comentários do vídeo</div>
+          <pre class="mono" id="c-texto" style="white-space:pre-wrap;margin:10px 0 0;background:var(--bg);border:1px solid var(--linha);border-radius:6px;padding:10px;font-size:13px"></pre>
+          <button type="button" class="botao-sec" id="c-copiar" style="margin-top:8px">Copiar</button>
+        </div>
+        <div class="cartao">
+          <div class="cab-secao" style="margin:0 0 6px"><h3>Como a conta funciona</h3></div>
+          <ul class="apagado">
+            <li><b style="color:var(--tinta)">Três provas.</b> No vídeo, cada opção passou por informação (muda o que você vê do inimigo?), FPS (quanto custa) e atraso. Daí saem os vereditos: liga sempre, liga se sobrar FPS, desliga e tanto faz.</li>
+            <li><b style="color:var(--tinta)">Seu FPS.</b> O ponto de partida é o PC do vídeo (Ryzen 9 5900X e RTX 3060). O seu processador e a sua placa ganham uma nota perto da do vídeo, e a conta separa o tempo de cada quadro entre os dois: quem demora mais manda no FPS.</li>
+            <li><b style="color:var(--tinta)">Sobrar FPS.</b> Você tem folga quando o 1% low fica acima do Hz do monitor. Sem folga, só entra o que custa quase nada.</li>
+            <li><b style="color:var(--tinta)">É estimativa.</b> Duas máquinas com as mesmas peças dão números diferentes (driver, Windows, temperatura). Use o resultado como ponto de partida e confira com o cl_showfps 1.</li>
           </ul>
         </div>
       </div>
@@ -1428,7 +1547,7 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   // ---------- abas ----------
-  var abas = { mira: $("aba-mira"), resolucao: $("aba-resolucao"), sensi: $("aba-sensi") };
+  var abas = { mira: $("aba-mira"), resolucao: $("aba-resolucao"), sensi: $("aba-sensi"), config: $("aba-config") };
   function abrir(qual, foco) {
     Object.keys(abas).forEach(function (k) {
       abas[k].hidden = k !== qual;
@@ -1437,11 +1556,13 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
     if (foco) $("tab-" + qual).focus();
     if (qual === "resolucao") atualizar();
     if (qual === "sensi" && window.atualizarSensi) window.atualizarSensi();
+    if (qual === "config" && window.atualizarConfig) window.atualizarConfig();
   }
   $("tab-mira").addEventListener("click", function () { abrir("mira"); try { history.replaceState(null, "", "#mira"); } catch (e) { } });
   $("tab-resolucao").addEventListener("click", function () { abrir("resolucao"); try { history.replaceState(null, "", "#resolucao"); } catch (e) { } });
   $("tab-sensi").addEventListener("click", function () { abrir("sensi"); try { history.replaceState(null, "", "#sensi"); } catch (e) { } });
-  window.addEventListener("hashchange", function () { if (location.hash === "#resolucao") abrir("resolucao"); else if (location.hash === "#sensi") abrir("sensi"); else if (location.hash === "#mira") abrir("mira"); });
+  $("tab-config").addEventListener("click", function () { abrir("config"); try { history.replaceState(null, "", "#config"); } catch (e) { } });
+  window.addEventListener("hashchange", function () { if (location.hash === "#resolucao") abrir("resolucao"); else if (location.hash === "#sensi") abrir("sensi"); else if (location.hash === "#config") abrir("config"); else if (location.hash === "#mira") abrir("mira"); });
 
   // ---------- modelo ----------
   var T = 0.75;                      // tan(73,74° / 2): o CS2 trava a visão vertical
@@ -1612,6 +1733,7 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
   atualizar();
   if (location.hash === "#resolucao") abrir("resolucao");
   if (location.hash === "#sensi") abrir("sensi");
+  if (location.hash === "#config") abrir("config");
 })();
 </script>
 <script id="aba-sensi-js">
@@ -1669,6 +1791,228 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
   $("s-form").addEventListener("change", atualizar);
   $("s-form").addEventListener("submit", function (e) { e.preventDefault(); });
   window.atualizarSensi = atualizar;
+  atualizar();
+})();
+</script>
+<script id="aba-config-js">
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ================= DADOS DO VÍDEO =================
+  // Tudo que sai dos testes fica aqui. medido:false = estimativa até o vídeo sair.
+  var D = {
+    medido: false,
+    ref: { avg: 406, low: 157 },   // PC do vídeo (5900X + RTX 3060), 1280x960, tudo no mínimo
+    gpuMinMs: 1.6,                 // tempo da RTX 3060 por quadro com tudo no mínimo em 1280x960
+    regraFolga: 1.0,               // folga = 1% low >= Hz × regraFolga
+    gratis: 0.01,                  // custa menos de 1% do FPS = de graça
+    gratisTeto: 0.02,              // soma máxima do que entra "de graça"
+    limiteCusto: 0.04,             // custo-benefício: cada ponto de visual pode custar até 4% do FPS
+    opcoes: [
+      { id: "contraste", nome: "Boost Player Contrast", niveis: ["Disabled", "Enabled"], ms: [0, 0.03], tipo: "info", alvo: 1,
+        porque: "Destaca o modelo do inimigo contra o fundo, principalmente em canto escuro." },
+      { id: "vsync", nome: "Wait for Vertical Sync", niveis: ["Disabled"], ms: [0], tipo: "fixo",
+        porque: "Ligado, aumenta o atraso entre o clique e o tiro aparecer." },
+      { id: "aa", nome: "Multisampling Anti-Aliasing Mode", niveis: ["None", "CMAA2", "2X MSAA", "4X MSAA", "8X MSAA"], ms: [0, 0.08, 0.3, 0.55, 1.0], tipo: "visual", peso: [0, 3, 2, 2, 1],
+        porque: "Tira o serrilhado da borda do inimigo de longe, que pisca quando ele anda." },
+      { id: "sombra", nome: "Global Shadow Quality", niveis: ["Low", "Medium", "High", "Very High"], ms: [0, 0.15, 0.35, 0.6], tipo: "info", alvo: 2,
+        porque: "A sombra do inimigo aparece na quina antes do modelo." },
+      { id: "dinamicas", nome: "Dynamic Shadows", niveis: ["Sun Only", "All"], ms: [0, 0.25], cpu: [0, 0.05], tipo: "info", alvo: 1,
+        porque: "Faz as luzes do mapa também projetarem a sombra dos jogadores." },
+      { id: "textura", nome: "Model / Texture Detail", niveis: ["Low", "Medium", "High"], ms: [0, 0.03, 0.06], vram: [0, 4, 6], tipo: "visual", peso: [0, 2, 1],
+        porque: "Só deixa o mapa e as skins mais nítidos. Depende da memória da placa." },
+      { id: "filtro", nome: "Texture Filtering Mode", niveis: ["Bilinear", "Trilinear", "Anisotropic 2X", "Anisotropic 4X", "Anisotropic 8X", "Anisotropic 16X"], ms: [0, 0.01, 0.02, 0.03, 0.05, 0.08], tipo: "visual", peso: [0, 1, 1, 1, 0.5, 0.5],
+        porque: "Deixa o chão de longe menos borrado. Não muda o inimigo." },
+      { id: "shader", nome: "Shader Detail", niveis: ["Low", "High"], ms: [0, 0.3], tipo: "visual", peso: [0, 1],
+        porque: "Reflexos e brilho do mapa. Não muda o inimigo." },
+      { id: "particulas", nome: "Particle Detail", niveis: ["Low", "Medium", "High", "Very High"], ms: [0, 0.1, 0.2, 0.35], tipo: "desliga",
+        porque: "No baixo, fogo e fumaça tampam menos e o jogo trava menos nas granadas." },
+      { id: "ao", nome: "Ambient Occlusion", niveis: ["Disabled", "Medium", "High"], ms: [0, 0.25, 0.45], tipo: "desliga",
+        porque: "Escurece os cantos, justo onde o inimigo se esconde, e custa FPS." },
+      { id: "hdr", nome: "High Dynamic Range", niveis: ["Performance", "Quality"], ms: [0, 0.15], tipo: "visual", peso: [0, 2],
+        porque: "No Performance a imagem ganha um granulado. Quality fica mais limpo." },
+      { id: "fsr", nome: "FidelityFX Super Resolution", niveis: ["Disabled (Highest Quality)"], ms: [0], tipo: "fixo",
+        porque: "Ligado, renderiza menor e estica: o inimigo de longe fica borrado." }
+    ]
+  };
+
+  // ================= PEÇAS =================
+  // Nota perto da do PC do vídeo: Ryzen 9 5900X = 100, RTX 3060 = 100. Estimativas para CS2 em resolução baixa.
+  var CPUS = [
+    ["AMD Ryzen 9000", [["Ryzen 5 9600X", 135], ["Ryzen 7 9700X", 142], ["Ryzen 7 9800X3D", 200], ["Ryzen 9 9900X", 145], ["Ryzen 9 9950X", 150], ["Ryzen 9 9950X3D", 195]]],
+    ["AMD Ryzen 7000 / 8000", [["Ryzen 5 7500F", 118], ["Ryzen 5 7600", 120], ["Ryzen 5 7600X", 125], ["Ryzen 5 8600G", 100], ["Ryzen 7 7700X", 132], ["Ryzen 7 7800X3D", 175], ["Ryzen 9 7900X", 136], ["Ryzen 9 7950X", 140], ["Ryzen 9 7950X3D", 170]]],
+    ["AMD Ryzen 5000", [["Ryzen 5 5500", 75], ["Ryzen 5 5600G", 70], ["Ryzen 5 5600", 88], ["Ryzen 5 5600X", 92], ["Ryzen 7 5700X", 95], ["Ryzen 7 5700X3D", 120], ["Ryzen 7 5800X", 98], ["Ryzen 7 5800X3D", 128], ["Ryzen 9 5900X", 100], ["Ryzen 9 5950X", 102]]],
+    ["AMD Ryzen 1000–3000", [["Ryzen 5 1600", 45], ["Ryzen 5 2600", 52], ["Ryzen 3 3100", 55], ["Ryzen 5 3600", 68], ["Ryzen 7 3700X", 72]]],
+    ["Intel Core Ultra", [["Core Ultra 5 245K", 125], ["Core Ultra 7 265K", 135], ["Core Ultra 9 285K", 140]]],
+    ["Intel 12ª a 14ª geração", [["Core i3-12100F", 85], ["Core i5-12400F", 92], ["Core i5-13400F", 100], ["Core i5-12600K", 108], ["Core i5-13600K", 128], ["Core i5-14600K", 132], ["Core i7-12700K", 118], ["Core i7-13700K", 138], ["Core i7-14700K", 142], ["Core i9-12900K", 125], ["Core i9-13900K", 150], ["Core i9-14900K", 155]]],
+    ["Intel 8ª a 11ª geração", [["Core i5-8400", 55], ["Core i7-8700", 68], ["Core i5-9400F", 58], ["Core i7-9700K", 75], ["Core i9-9900K", 80], ["Core i3-10100F", 60], ["Core i5-10400F", 65], ["Core i7-10700K", 82], ["Core i5-11400F", 75]]]
+  ];
+  var GPUS = [
+    ["NVIDIA RTX 50", "nvidia", [["RTX 5060", 140, 8], ["RTX 5060 Ti", 170, 16], ["RTX 5070", 225, 12], ["RTX 5070 Ti", 270, 16], ["RTX 5080", 300, 16], ["RTX 5090", 400, 32]]],
+    ["NVIDIA RTX 40", "nvidia", [["RTX 4060", 118, 8], ["RTX 4060 Ti", 145, 8], ["RTX 4070", 185, 12], ["RTX 4070 Super", 215, 12], ["RTX 4070 Ti", 225, 12], ["RTX 4080", 270, 16], ["RTX 4090", 330, 24]]],
+    ["NVIDIA RTX 30", "nvidia", [["RTX 3050", 70, 8], ["RTX 3060", 100, 12], ["RTX 3060 Ti", 125, 8], ["RTX 3070", 142, 8], ["RTX 3070 Ti", 150, 8], ["RTX 3080", 180, 10], ["RTX 3090", 195, 24]]],
+    ["NVIDIA RTX 20 / GTX 16", "nvidia", [["GTX 1650", 40, 4], ["GTX 1650 Super", 52, 4], ["GTX 1660", 55, 6], ["GTX 1660 Super", 62, 6], ["GTX 1660 Ti", 63, 6], ["RTX 2060", 82, 6], ["RTX 2060 Super", 95, 8], ["RTX 2070", 98, 8], ["RTX 2070 Super", 110, 8], ["RTX 2080", 118, 8], ["RTX 2080 Ti", 140, 11]]],
+    ["NVIDIA GTX 10", "nvidia", [["GTX 1050 Ti", 30, 4], ["GTX 1060 6 GB", 45, 6], ["GTX 1070", 60, 8], ["GTX 1080", 75, 8], ["GTX 1080 Ti", 95, 11]]],
+    ["AMD RX 9000 / 7000", "amd", [["RX 9060 XT", 150, 16], ["RX 9070", 230, 16], ["RX 9070 XT", 260, 16], ["RX 7600", 110, 8], ["RX 7700 XT", 160, 12], ["RX 7800 XT", 190, 16], ["RX 7900 GRE", 210, 16], ["RX 7900 XT", 245, 20], ["RX 7900 XTX", 280, 24]]],
+    ["AMD RX 6000", "amd", [["RX 6500 XT", 45, 4], ["RX 6600", 95, 8], ["RX 6600 XT", 110, 8], ["RX 6650 XT", 115, 8], ["RX 6700 XT", 135, 12], ["RX 6750 XT", 140, 12], ["RX 6800", 165, 16], ["RX 6800 XT", 190, 16]]],
+    ["AMD RX 500 / 5000", "amd", [["RX 570", 42, 4], ["RX 580", 45, 8], ["RX 5500 XT", 50, 8], ["RX 5600 XT", 78, 6], ["RX 5700 XT", 100, 8]]],
+    ["Intel Arc", "intel", [["Arc A750", 95, 8], ["Arc A770", 105, 16], ["Arc B580", 120, 12]]],
+    ["Vídeo integrado", "igpu", [["Intel UHD 630", 5, 1], ["Intel Iris Xe", 10, 1], ["AMD Vega 7 / 8 (APU)", 12, 1], ["AMD Radeon 780M", 25, 2]]]
+  ];
+
+  // ================= CONTA =================
+  function fmt(n, d) { return n.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: d || 0 }); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  var CPU = {}, GPU = {};
+  function encher() {
+    $("c-cpu").innerHTML = CPUS.map(function (g) {
+      return '<optgroup label="' + g[0] + '">' + g[1].map(function (c) { CPU[c[0]] = { nome: c[0], nota: c[1] }; return "<option>" + c[0] + "</option>"; }).join("") + "</optgroup>";
+    }).join("");
+    $("c-gpu").innerHTML = GPUS.map(function (g) {
+      return '<optgroup label="' + g[0] + '">' + g[2].map(function (c) { GPU[c[0]] = { nome: c[0], nota: c[1], vram: c[2], marca: g[1] }; return "<option>" + c[0] + "</option>"; }).join("") + "</optgroup>";
+    }).join("");
+    $("c-cpu").value = "Ryzen 9 5900X"; $("c-gpu").value = "RTX 3060";
+  }
+  function pc() {
+    var r = $("c-res").value.split("x"), modo = "custo";
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="c-modo"]'), function (i) { if (i.checked) modo = i.value; });
+    return {
+      cpu: CPU[$("c-cpu").value] || CPU["Ryzen 9 5900X"], gpu: GPU[$("c-gpu").value] || GPU["RTX 3060"],
+      ram: +$("c-ram").value, canal: +$("c-canal").value, note: $("c-note").checked, hd: $("c-hd").checked,
+      hz: +$("c-hz").value, sync: $("c-sync").checked, w: +r[0], h: +r[1], modo: modo
+    };
+  }
+  function estimar(p, cfg) {
+    var px = Math.pow(p.w * p.h / 1228800, 0.9);
+    var gpuMs = D.gpuMinMs, cpuMs = 1000 / D.ref.avg;
+    D.opcoes.forEach(function (o, i) { gpuMs += o.ms[cfg[i]] || 0; cpuMs += (o.cpu && o.cpu[cfg[i]]) || 0; });
+    var ramF = (p.canal === 1 ? 0.82 : 1) * (p.ram <= 8 ? 0.93 : 1);
+    gpuMs = gpuMs * px * 100 / p.gpu.nota / (p.note ? 0.75 : 1);
+    cpuMs = cpuMs * 100 / p.cpu.nota / ramF / (p.note ? 0.85 : 1);
+    var avg = 1000 / Math.max(gpuMs, cpuMs);
+    return { avg: avg, low: avg * D.ref.low / D.ref.avg, gargalo: cpuMs >= gpuMs ? "cpu" : "gpu" };
+  }
+  function nivelMax(o, p) {
+    var m = o.niveis.length - 1;
+    if (o.vram) while (m > 0 && o.vram[m] > p.gpu.vram) m--;
+    return m;
+  }
+  function montar(p) {
+    var cfg = D.opcoes.map(function () { return 0; }), info = [], cortadas = [];
+    // 1. o que mostra o inimigo entra sempre, a não ser que derrube a média abaixo do monitor
+    D.opcoes.forEach(function (o, i) {
+      if (o.tipo !== "info") return;
+      var antes = estimar(p, cfg); cfg[i] = o.alvo;
+      var depois = estimar(p, cfg);
+      if (depois.avg < p.hz && 1 - depois.avg / antes.avg > D.gratis) { cfg[i] = 0; cortadas.push(o.nome); } else info.push(i);
+    });
+    var base = estimar(p, cfg), gastoGratis = 0;
+    // 2. visual por cima, do melhor custo-benefício para o pior
+    for (var volta = 0; volta < 40; volta++) {
+      var atual = estimar(p, cfg), melhor = null;
+      D.opcoes.forEach(function (o, i) {
+        if (o.tipo !== "visual" || cfg[i] >= nivelMax(o, p)) return;
+        var t = cfg.slice(); t[i]++;
+        var e = estimar(p, t), custo = 1 - e.avg / atual.avg, gratis = custo <= D.gratis && gastoGratis + custo <= D.gratisTeto;
+        var ok = gratis || (p.modo === "custo" && e.low >= p.hz * D.regraFolga && custo <= o.peso[t[i]] * D.limiteCusto) || (p.modo === "visual" && e.avg >= p.hz);
+        if (!ok) return;
+        var valor = o.peso[t[i]] / Math.max(custo, 0.002);
+        if (!melhor || valor > melhor.valor) melhor = { i: i, valor: valor, custo: custo, gratis: gratis };
+      });
+      if (!melhor) break;
+      cfg[melhor.i]++;
+      if (melhor.gratis) gastoGratis += melhor.custo;
+    }
+    return { cfg: cfg, cortadas: cortadas, base: base };
+  }
+  function veredito(o, nivel) {
+    if (o.tipo === "info") return nivel > 0 ? ["Liga sempre", "ok"] : ["Liga se sobrar FPS", "torta"];
+    if (o.tipo === "desliga") return ["Desliga", "torta"];
+    if (o.tipo === "fixo") return ["Desliga", "torta"];
+    return nivel > 0 ? ["Liga se sobrar FPS", "ok"] : ["Sem folga", "torta"];
+  }
+  function barra(rot, e, hz, topo) {
+    var x = function (v) { return Math.min(100, v / topo * 100); };
+    return '<div style="display:grid;grid-template-columns:150px 1fr 120px;gap:10px;align-items:center;margin:8px 0">' +
+      '<span style="font-size:13px">' + rot + '</span>' +
+      '<div style="position:relative;height:18px;background:var(--bg);border:1px solid var(--linha);border-radius:4px">' +
+      '<i style="position:absolute;left:0;top:0;bottom:0;width:' + x(e.avg) + '%;background:rgba(255,138,31,0.35);border-radius:3px"></i>' +
+      '<i style="position:absolute;left:0;top:4px;bottom:4px;width:' + x(e.low) + '%;background:var(--acento);border-radius:2px"></i>' +
+      '<i style="position:absolute;top:-4px;bottom:-4px;left:' + x(hz) + '%;width:2px;background:var(--tinta)"></i></div>' +
+      '<span class="mono num" style="font-size:12px">' + fmt(e.avg) + ' · <b style="color:var(--acento)">' + fmt(e.low) + "</b></span></div>";
+  }
+  function atualizar() {
+    var p = pc(), r = montar(p), cfg = r.cfg, e = estimar(p, cfg);
+    var minimo = estimar(p, D.opcoes.map(function () { return 0; }));
+    var maximo = estimar(p, D.opcoes.map(function (o) { return nivelMax(o, p); }));
+    var classe = minimo.low >= p.hz ? ["FORTE PRO SEU MONITOR", "ok"] : minimo.low >= p.hz * 0.6 ? ["MÉDIO PRO SEU MONITOR", "ok"] : ["FRACO PRO SEU MONITOR", "torta"];
+    var folga = e.low >= p.hz * D.regraFolga;
+    $("c-provisorio").hidden = D.medido;
+    $("c-veredito").innerHTML = '<div class="rotulo">Seu PC</div><div class="nota" style="margin-top:8px">' + fmt(e.avg) + ' <span style="font-size:18px">FPS de média</span></div>' +
+      '<div style="margin-top:12px"><span class="selo-centro ' + classe[1] + '">' + classe[0] + "</span></div>" +
+      '<p style="margin-top:12px">' + p.cpu.nome + " + " + p.gpu.nome + " em " + p.w + "×" + p.h + ". Com a config abaixo, a estimativa é " + fmt(e.avg) + " FPS de média e " + fmt(e.low) + " de 1% low, num monitor de " + p.hz + " Hz. " +
+      (folga ? "O 1% low fica acima do monitor: tem folga, e parte do visual entrou." : "O 1% low fica abaixo do monitor: sem folga, então só entrou o que mostra o inimigo e o que custa quase nada.") + "</p>" +
+      '<p class="apagado" style="margin-top:8px">Quem limita o seu FPS: ' + (e.gargalo === "cpu" ? "o processador. Opções de gráfico quase não mudam o seu FPS; o que mais ajuda é RAM em dual channel e fechar programas abertos." : "a placa de vídeo. Cada opção de gráfico pesa, e baixar a resolução ajuda bastante.") + "</p>";
+    $("c-tabela").querySelector("tbody").innerHTML = D.opcoes.map(function (o, i) {
+      var v = veredito(o, cfg[i]), t = cfg.slice(); t[i] = 0;
+      var sem = estimar(p, t), custo = sem.avg - e.avg;
+      return "<tr><td>" + o.nome + '</td><td class="mono"><b>' + o.niveis[cfg[i]] + '</b></td><td><span class="selo-centro ' + v[1] + '" style="font-size:11px">' + v[0] + '</span></td><td class="num mono">' +
+        (cfg[i] === 0 ? "—" : custo < 1 ? "quase zero" : "−" + fmt(custo) + " FPS") + '</td><td class="apagado" style="font-size:13px">' + o.porque + "</td></tr>";
+    }).join("");
+    var topo = Math.max(minimo.avg, p.hz) * 1.08;
+    $("c-fps").innerHTML = barra("Tudo no mínimo", minimo, p.hz, topo) + barra("A config pronta", e, p.hz, topo) + barra("Tudo no máximo", maximo, p.hz, topo) +
+      '<p class="dica" style="margin-top:6px">Barra clara: média. Barra laranja: 1% low, as travadas. Linha branca: ' + p.hz + " Hz.</p>";
+    var cap = p.sync ? p.hz - 3 : 0;
+    var reflex = p.gpu.marca === "nvidia" ? "<b>NVIDIA Reflex Low Latency: Enabled + Boost.</b> Corta o atraso entre o clique e a tela." :
+      p.gpu.marca === "amd" ? "<b>Placa AMD:</b> o Reflex é só da NVIDIA. Ligue o Anti-Lag no AMD Software, no perfil do CS2." :
+      "<b>Sem Reflex:</b> ele é só da NVIDIA. Use o limite de FPS abaixo para segurar o atraso.";
+    var extras = [
+      reflex,
+      "<b>Maximum FPS In Game: " + (cap ? cap : "0 (sem limite)") + ".</b> " + (cap ? "Com G-Sync ou FreeSync, travar 3 abaixo do monitor mantém o sync ligado sem rasgar a imagem." : "Sem sync, deixe sem limite: mais FPS, menos atraso."),
+      "<b>Display Mode: Fullscreen</b> e <b>Refresh Rate: " + p.hz + " Hz</b>. Confira se o jogo não ficou em 60 Hz.",
+      "<b>Resolução:</b> veja a aba <a href=\"#resolucao\" style=\"color:var(--acento)\">Resolução</a>, ela tem o teste completo." + (e.gargalo === "gpu" ? " No seu PC, baixar a resolução é o que mais sobe o FPS." : "")
+    ];
+    if (p.note) extras.push("<b>Laptop Power Savings: Disabled</b>, e jogue com o carregador na tomada.");
+    $("c-extras").innerHTML = extras.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+    var av = [];
+    if (p.canal === 1) av.push("Um pente de RAM só (single channel) corta o FPS em uns 15 a 20% no CS2. Um segundo pente igual é o upgrade mais barato que existe.");
+    if (p.ram <= 8) av.push("8 GB de RAM deixam o CS2 travando quando o Windows e o Discord estão abertos. 16 GB é o mínimo confortável.");
+    if (p.gpu.vram <= 4) av.push("A sua placa tem " + p.gpu.vram + " GB de memória: a textura fica no baixo para não engasgar.");
+    if (p.gpu.marca === "igpu") av.push("Vídeo integrado divide a memória com o processador. Jogue na menor resolução e com tudo no mínimo.");
+    if (p.hz <= 75) av.push("Num monitor de " + p.hz + " Hz, FPS acima disso ainda diminui o atraso, mas você não vê os quadros a mais. Um monitor de 144 Hz é o maior salto que dá para fazer.");
+    if (p.hd) av.push("No HD, o mapa demora para carregar e o começo da partida trava. Passe o CS2 para um SSD.");
+    if (r.cortadas.length) av.push("Sem folga nem para " + r.cortadas.join(" e ") + ": ficou no mínimo. Se der, suba essa primeiro quando trocar de peça.");
+    if (classe[1] === "torta") av.push("Com tudo no mínimo, o 1% low fica bem abaixo do monitor. Baixar a resolução e fechar o navegador ajudam mais que qualquer opção do menu.");
+    $("c-avisos-cartao").hidden = !av.length;
+    $("c-avisos").innerHTML = av.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+    $("c-texto").textContent = "Meu PC: " + p.cpu.nome + " + " + p.gpu.nome + ", " + p.ram + " GB" + (p.canal === 1 ? " (1 pente)" : "") + ", monitor " + p.hz + " Hz\n" +
+      "Config do site do fbn: " + D.opcoes.filter(function (o) { return o.tipo !== "fixo"; }).map(function (o) { return o.nome.split(" ")[0] === "Multisampling" ? "AA " + o.niveis[cfg[D.opcoes.indexOf(o)]] : o.nome + " " + o.niveis[cfg[D.opcoes.indexOf(o)]]; }).join(", ") + "\n" +
+      "Estimativa: " + fmt(e.avg) + " FPS de média, " + fmt(e.low) + " de 1% low";
+    try {
+      localStorage.setItem("mapa-supremo-config", JSON.stringify({ cpu: p.cpu.nome, gpu: p.gpu.nome, ram: p.ram, canal: p.canal, note: p.note, hd: p.hd, hz: p.hz, sync: p.sync, res: p.w + "x" + p.h, modo: p.modo }));
+    } catch (er) { }
+  }
+  encher();
+  try {
+    var s = JSON.parse(localStorage.getItem("mapa-supremo-config") || "null");
+    if (s) {
+      if (CPU[s.cpu]) $("c-cpu").value = s.cpu;
+      if (GPU[s.gpu]) $("c-gpu").value = s.gpu;
+      $("c-ram").value = s.ram; $("c-canal").value = s.canal; $("c-note").checked = !!s.note; $("c-hd").checked = !!s.hd;
+      $("c-hz").value = s.hz; $("c-sync").checked = !!s.sync; $("c-res").value = s.res;
+      var m = $("c-modo-" + s.modo); if (m) m.checked = true;
+    }
+  } catch (er) { }
+  ["c-ram", "c-canal", "c-hz", "c-res"].forEach(function (k) { if ($(k).selectedIndex < 0) $(k).selectedIndex = 0; });
+  $("c-form").addEventListener("input", atualizar);
+  $("c-form").addEventListener("change", atualizar);
+  $("c-form").addEventListener("submit", function (ev) { ev.preventDefault(); });
+  $("c-copiar").addEventListener("click", function () {
+    var b = this;
+    try { navigator.clipboard.writeText($("c-texto").textContent).then(function () { b.textContent = "Copiado"; setTimeout(function () { b.textContent = "Copiar"; }, 1600); }, function () { b.textContent = "Selecione e copie"; }); } catch (er) { b.textContent = "Selecione e copie"; }
+  });
+  window.atualizarConfig = atualizar;
   atualizar();
 })();
 </script>
