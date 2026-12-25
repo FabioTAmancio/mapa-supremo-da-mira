@@ -1816,10 +1816,10 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
         porque: "Ligado, aumenta o atraso entre o clique e o tiro aparecer." },
       { id: "aa", nome: "Multisampling Anti-Aliasing Mode", niveis: ["None", "CMAA2", "2X MSAA", "4X MSAA", "8X MSAA"], ms: [0, 0.08, 0.3, 0.55, 1.0], tipo: "visual", peso: [0, 3, 2, 2, 1],
         porque: "Tira o serrilhado da borda do inimigo de longe, que pisca quando ele anda." },
-      { id: "sombra", nome: "Global Shadow Quality", niveis: ["Low", "Medium", "High", "Very High"], ms: [0, 0.15, 0.35, 0.6], tipo: "info", alvo: 2,
-        porque: "A sombra do inimigo aparece na quina antes do modelo." },
+      { id: "sombra", nome: "Global Shadow Quality", niveis: ["Low", "Medium", "High", "Very High"], ms: [0, 0.15, 0.35, 0.6], tipo: "visual", peso: [0, 1, 0.5, 0.5], zero: ["Tanto faz", "ok"],
+        porque: "Medido no vídeo: a sombra do inimigo aparece igual do Low ao Very High, na quina e de longe (some perto dos 40 m em todas). Só a borda das sombras do mapa fica mais definida." },
       { id: "dinamicas", nome: "Dynamic Shadows", niveis: ["Sun Only", "All"], ms: [0, 0.25], cpu: [0, 0.05], tipo: "info", alvo: 1,
-        porque: "Faz as luzes do mapa também projetarem a sombra dos jogadores." },
+        porque: "Medido no vídeo: em lugar fechado, só com All o inimigo tem sombra, e ela aparece na quina antes do boneco." },
       { id: "textura", nome: "Model / Texture Detail", niveis: ["Low", "Medium", "High"], ms: [0, 0.03, 0.06], vram: [0, 4, 6], tipo: "visual", peso: [0, 2, 1],
         porque: "Só deixa o mapa e as skins mais nítidos. Depende da memória da placa." },
       { id: "filtro", nome: "Texture Filtering Mode", niveis: ["Bilinear", "Trilinear", "Anisotropic 2X", "Anisotropic 4X", "Anisotropic 8X", "Anisotropic 16X"], ms: [0, 0.01, 0.02, 0.03, 0.05, 0.08], tipo: "visual", peso: [0, 1, 1, 1, 0.5, 0.5],
@@ -1927,6 +1927,7 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
     return { cfg: cfg, cortadas: cortadas, base: base };
   }
   function veredito(o, nivel) {
+    if (nivel === 0 && o.zero) return o.zero;
     if (o.tipo === "info") return nivel > 0 ? ["Liga sempre", "ok"] : ["Liga se sobrar FPS", "torta"];
     if (o.tipo === "desliga") return ["Desliga", "torta"];
     if (o.tipo === "fixo") return ["Desliga", "torta"];
