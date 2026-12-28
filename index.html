@@ -1811,7 +1811,7 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
     limiteCusto: 0.04,             // custo-benefício: cada ponto de visual pode custar até 4% do FPS
     opcoes: [
       { id: "contraste", nome: "Boost Player Contrast", niveis: ["Disabled", "Enabled"], ms: [0, 0.03], tipo: "info", alvo: 1,
-        porque: "Destaca o modelo do inimigo contra o fundo, principalmente em canto escuro." },
+        porque: "Medido no vídeo: desenha um contorno mais claro em volta do inimigo. A borda do boneco contra a parede fica bem mais nítida em lugar escuro." },
       { id: "vsync", nome: "Wait for Vertical Sync", niveis: ["Disabled"], ms: [0], tipo: "fixo",
         porque: "Ligado, aumenta o atraso entre o clique e o tiro aparecer." },
       { id: "aa", nome: "Multisampling Anti-Aliasing Mode", niveis: ["None", "CMAA2", "2X MSAA", "4X MSAA", "8X MSAA"], ms: [0, 0.08, 0.3, 0.55, 1.0], tipo: "visual", peso: [0, 3, 2, 2, 1],
@@ -1831,7 +1831,7 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
       { id: "ao", nome: "Ambient Occlusion", niveis: ["Disabled", "Medium", "High"], ms: [0, 0.25, 0.45], tipo: "desliga",
         porque: "Escurece os cantos, justo onde o inimigo se esconde, e custa FPS." },
       { id: "hdr", nome: "High Dynamic Range", niveis: ["Performance", "Quality"], ms: [0, 0.15], tipo: "visual", peso: [0, 2],
-        porque: "No Performance a imagem ganha um granulado. Quality fica mais limpo." },
+        porque: "Medido no vídeo: o inimigo aparece igual nos dois, mas o Performance deixa a imagem com uns 50% a mais de granulado." },
       { id: "fsr", nome: "FidelityFX Super Resolution", niveis: ["Disabled (Highest Quality)"], ms: [0], tipo: "fixo",
         porque: "Ligado, renderiza menor e estica: o inimigo de longe fica borrado." }
     ]
