@@ -1800,40 +1800,42 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
   var $ = function (id) { return document.getElementById(id); };
 
   // ================= DADOS DO VÍDEO =================
-  // Tudo que sai dos testes fica aqui. medido:false = estimativa até o vídeo sair.
+  // Tudo que sai dos testes fica aqui. Custos em ms por quadro medidos no benchmark do vídeo
+  // (66 voltas, 30/12, mediana de 3 voltas, descontado o aquecimento do PC entre a 1ª e a última base).
   var D = {
-    medido: false,
-    ref: { avg: 406, low: 157 },   // PC do vídeo (5900X + RTX 3060), 1280x960, tudo no mínimo
-    gpuMinMs: 1.6,                 // tempo da RTX 3060 por quadro com tudo no mínimo em 1280x960
+    medido: true,
+    ref: { avg: 400, low: 135 },   // PC do vídeo (5900X + RTX 3060), 1280x960, tudo no mínimo (medido)
+    gpuMinMs: 2.5,                 // tempo por quadro da RTX 3060 com tudo no mínimo em 1280x960 (cada opção somou direto no FPS)
+    cpuMinMs: 2.2,                 // tempo do 5900X por quadro (CapFrameX: CPU ativa 1,74 ms contra GPU 2,01 ms)
     regraFolga: 1.0,               // folga = 1% low >= Hz × regraFolga
     gratis: 0.01,                  // custa menos de 1% do FPS = de graça
     gratisTeto: 0.02,              // soma máxima do que entra "de graça"
     limiteCusto: 0.04,             // custo-benefício: cada ponto de visual pode custar até 4% do FPS
     opcoes: [
-      { id: "contraste", nome: "Boost Player Contrast", niveis: ["Disabled", "Enabled"], ms: [0, 0.03], tipo: "info", alvo: 1,
-        porque: "Medido no vídeo: desenha um contorno mais claro em volta do inimigo. A borda do boneco contra a parede fica bem mais nítida em lugar escuro." },
+      { id: "contraste", nome: "Boost Player Contrast", niveis: ["Disabled", "Enabled"], ms: [0, 0.01], tipo: "info", alvo: 1,
+        porque: "Medido no vídeo: custa zero de FPS e desenha um contorno mais claro em volta do inimigo. A borda do boneco contra a parede fica bem mais nítida em lugar escuro." },
       { id: "vsync", nome: "Wait for Vertical Sync", niveis: ["Disabled"], ms: [0], tipo: "fixo",
         porque: "Ligado, aumenta o atraso entre o clique e o tiro aparecer." },
-      { id: "aa", nome: "Multisampling Anti-Aliasing Mode", niveis: ["None", "CMAA2", "2X MSAA", "4X MSAA", "8X MSAA"], ms: [0, 0.08, 0.3, 0.55, 1.0], tipo: "visual", peso: [0, 3, 2, 2, 1],
-        porque: "Medido no vídeo: qualquer anti-aliasing tira o degrau da borda do inimigo. Entre CMAA2 e 8x a imagem quase não muda; o que muda é o FPS." },
-      { id: "sombra", nome: "Global Shadow Quality", niveis: ["Low", "Medium", "High", "Very High"], ms: [0, 0.15, 0.35, 0.6], tipo: "visual", peso: [0, 1, 0.5, 0.5], zero: ["Tanto faz", "ok"],
-        porque: "Medido no vídeo: a sombra do inimigo aparece igual do Low ao Very High, na quina e de longe (some perto dos 40 m em todas). Só a borda das sombras do mapa fica mais definida." },
-      { id: "dinamicas", nome: "Dynamic Shadows", niveis: ["Sun Only", "All"], ms: [0, 0.25], cpu: [0, 0.05], tipo: "info", alvo: 1,
-        porque: "Medido no vídeo: em lugar fechado, só com All o inimigo tem sombra, e ela aparece na quina antes do boneco." },
-      { id: "textura", nome: "Model / Texture Detail", niveis: ["Low", "Medium", "High"], ms: [0, 0.03, 0.06], vram: [0, 4, 6], tipo: "visual", peso: [0, 2, 1],
+      { id: "aa", nome: "Multisampling Anti-Aliasing Mode", niveis: ["None", "CMAA2", "2X MSAA", "4X MSAA", "8X MSAA"], ms: [0, 0.01, 0.23, 0.35, 0.63], tipo: "visual", base: 1, peso: [0, 0, 0, 0, 0],
+        porque: "Medido no vídeo: qualquer anti-aliasing tira o degrau da borda do inimigo. Entre CMAA2 e 8x a imagem quase não muda; o que muda é o FPS: CMAA2 não custou nada, 2x tirou 8%, 4x 12% e 8x 20%." },
+      { id: "sombra", nome: "Global Shadow Quality", niveis: ["Low", "Medium", "High", "Very High"], ms: [0, 0.14, 0.33, 0.69], tipo: "visual", peso: [0, 1, 0.5, 0.5], zero: ["Tanto faz", "ok"],
+        porque: "Medido no vídeo: a sombra do inimigo aparece igual do Low ao Very High, na quina e de longe (some perto dos 40 m em todas). Só a borda das sombras do mapa fica mais definida, e o Very High tirou 22% da média e 35% do 1% low." },
+      { id: "dinamicas", nome: "Dynamic Shadows", niveis: ["Sun Only", "All"], ms: [0, 0.03], tipo: "info", alvo: 1,
+        porque: "Medido no vídeo: em lugar fechado, só com All o inimigo tem sombra, e ela aparece na quina antes do boneco. Custou 1% de FPS." },
+      { id: "textura", nome: "Model / Texture Detail", niveis: ["Low", "Medium", "High"], ms: [0, 0.15, 0.18], vram: [0, 4, 6], tipo: "visual", peso: [0, 2, 1],
         porque: "Medido no vídeo: o contraste do inimigo fica igual do Low ao High. Só deixa o mapa e as skins mais nítidos." },
-      { id: "filtro", nome: "Texture Filtering Mode", niveis: ["Bilinear", "Trilinear", "Anisotropic 2X", "Anisotropic 4X", "Anisotropic 8X", "Anisotropic 16X"], ms: [0, 0.01, 0.02, 0.03, 0.05, 0.08], tipo: "visual", peso: [0, 1, 1, 1, 0.5, 0.5],
+      { id: "filtro", nome: "Texture Filtering Mode", niveis: ["Bilinear", "Trilinear", "Anisotropic 2X", "Anisotropic 4X", "Anisotropic 8X", "Anisotropic 16X"], ms: [0, 0.035, 0.038, 0.04, 0.043, 0.045], tipo: "visual", peso: [0, 1, 1, 1, 0.5, 0.5],
         porque: "Medido no vídeo: o inimigo fica igual; o chão de longe fica mais nítido." },
-      { id: "shader", nome: "Shader Detail", niveis: ["Low", "High"], ms: [0, 0.3], tipo: "visual", peso: [0, 1],
+      { id: "shader", nome: "Shader Detail", niveis: ["Low", "High"], ms: [0, 0.08], tipo: "visual", peso: [0, 1],
         porque: "Medido no vídeo: põe reflexo no mapa e no equipamento dos bonecos. Não deixa o inimigo mais fácil de ver." },
-      { id: "particulas", nome: "Particle Detail", niveis: ["Low", "Medium", "High", "Very High"], ms: [0, 0.1, 0.2, 0.35], tipo: "visual", peso: [0, 0.3, 0.3, 0.3], zero: ["Tanto faz", "ok"],
+      { id: "particulas", nome: "Particle Detail", niveis: ["Low", "Medium", "High", "Very High"], ms: [0, 0.06, 0.11, 0.17], tipo: "visual", peso: [0, 0.3, 0.3, 0.3], zero: ["Tanto faz", "ok"],
         porque: "Medido no vídeo: o molotov esconde o inimigo igual no Low e no Very High. A diferença fica só no FPS." },
-      { id: "ao", nome: "Ambient Occlusion", niveis: ["Disabled", "Medium", "High"], ms: [0, 0.25, 0.45], tipo: "visual", peso: [0, 0.3, 0.2], zero: ["Tanto faz", "ok"],
+      { id: "ao", nome: "Ambient Occlusion", niveis: ["Disabled", "Medium", "High"], ms: [0, 0.03, 0.05], tipo: "visual", peso: [0, 0.3, 0.2], zero: ["Tanto faz", "ok"],
         porque: "Medido no vídeo: escurece os cantos de leve, mas o contraste do inimigo fica igual. Só custa FPS." },
-      { id: "hdr", nome: "High Dynamic Range", niveis: ["Performance", "Quality"], ms: [0, 0.15], tipo: "visual", peso: [0, 2],
+      { id: "hdr", nome: "High Dynamic Range", niveis: ["Performance", "Quality"], ms: [0, 0.03], tipo: "visual", peso: [0, 2],
         porque: "Medido no vídeo: o inimigo aparece igual nos dois, mas o Performance deixa a imagem com uns 50% a mais de granulado." },
       { id: "fsr", nome: "FidelityFX Super Resolution", niveis: ["Disabled (Highest Quality)"], ms: [0], tipo: "fixo",
-        porque: "Ligado, renderiza menor e estica: o inimigo de longe fica borrado." }
+        porque: "Medido no vídeo: em 1280x960 o Quality não ganhou FPS e o Performance ganhou só 4%. Renderiza menor e estica, então o inimigo de longe fica borrado." }
     ]
   };
 
@@ -1885,7 +1887,7 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
   }
   function estimar(p, cfg) {
     var px = Math.pow(p.w * p.h / 1228800, 0.9);
-    var gpuMs = D.gpuMinMs, cpuMs = 1000 / D.ref.avg;
+    var gpuMs = D.gpuMinMs, cpuMs = D.cpuMinMs;
     D.opcoes.forEach(function (o, i) { gpuMs += o.ms[cfg[i]] || 0; cpuMs += (o.cpu && o.cpu[cfg[i]]) || 0; });
     var ramF = (p.canal === 1 ? 0.82 : 1) * (p.ram <= 8 ? 0.93 : 1);
     gpuMs = gpuMs * px * 100 / p.gpu.nota / (p.note ? 0.75 : 1);
@@ -1899,7 +1901,8 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
     return m;
   }
   function montar(p) {
-    var cfg = D.opcoes.map(function () { return 0; }), info = [], cortadas = [];
+    // o que o vídeo mandou ligar sempre (ex.: CMAA2) já começa ligado
+    var cfg = D.opcoes.map(function (o) { return o.base || 0; }), info = [], cortadas = [];
     // 1. o que mostra o inimigo entra sempre, a não ser que derrube a média abaixo do monitor
     D.opcoes.forEach(function (o, i) {
       if (o.tipo !== "info") return;
@@ -1928,6 +1931,7 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
   }
   function veredito(o, nivel) {
     if (nivel === 0 && o.zero) return o.zero;
+    if (o.base && nivel === o.base) return ["Liga sempre", "ok"];
     if (o.tipo === "info") return nivel > 0 ? ["Liga sempre", "ok"] : ["Liga se sobrar FPS", "torta"];
     if (o.tipo === "desliga") return ["Desliga", "torta"];
     if (o.tipo === "fixo") return ["Desliga", "torta"];
