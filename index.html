@@ -1815,7 +1815,7 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
       { id: "contraste", nome: "Boost Player Contrast", niveis: ["Disabled", "Enabled"], ms: [0, 0.01], tipo: "info", alvo: 1,
         porque: "Medido no vídeo: custa zero de FPS e desenha um contorno mais claro em volta do inimigo. A borda do boneco contra a parede fica bem mais nítida em lugar escuro." },
       { id: "vsync", nome: "Wait for Vertical Sync", niveis: ["Disabled"], ms: [0], tipo: "fixo",
-        porque: "Ligado, aumenta o atraso entre o clique e o tiro aparecer." },
+        porque: "Medido no vídeo: ligado, o atraso subiu de 7,3 para 10 ms e o FPS caiu quase pela metade." },
       { id: "aa", nome: "Multisampling Anti-Aliasing Mode", niveis: ["None", "CMAA2", "2X MSAA", "4X MSAA", "8X MSAA"], ms: [0, 0.01, 0.23, 0.35, 0.63], tipo: "visual", base: 1, peso: [0, 0, 0, 0, 0],
         porque: "Medido no vídeo: qualquer anti-aliasing tira o degrau da borda do inimigo. Entre CMAA2 e 8x a imagem quase não muda; o que muda é o FPS: CMAA2 não custou nada, 2x tirou 8%, 4x 12% e 8x 20%." },
       { id: "sombra", nome: "Global Shadow Quality", niveis: ["Low", "Medium", "High", "Very High"], ms: [0, 0.14, 0.33, 0.69], tipo: "visual", peso: [0, 1, 0.5, 0.5], zero: ["Tanto faz", "ok"],
@@ -1969,12 +1969,12 @@ if (typeof module !== "undefined") module.exports = { buscar: buscar, comandos: 
     $("c-fps").innerHTML = barra("Tudo no mínimo", minimo, p.hz, topo) + barra("A config pronta", e, p.hz, topo) + barra("Tudo no máximo", maximo, p.hz, topo) +
       '<p class="dica" style="margin-top:6px">Barra clara: média. Barra laranja: 1% low, as travadas. Linha branca: ' + p.hz + " Hz.</p>";
     var cap = p.sync ? p.hz - 3 : 0;
-    var reflex = p.gpu.marca === "nvidia" ? "<b>NVIDIA Reflex Low Latency: Enabled + Boost.</b> Corta o atraso entre o clique e a tela." :
+    var reflex = p.gpu.marca === "nvidia" ? "<b>NVIDIA Reflex Low Latency: Enabled</b> (sem o Boost). Medido no vídeo: com a placa no limite, o atraso caiu de 15 para 13 ms e as piores travadas de 33 para 24 ms. O Boost tirou 2,5% do FPS e não ganhou quase nada." :
       p.gpu.marca === "amd" ? "<b>Placa AMD:</b> o Reflex é só da NVIDIA. Ligue o Anti-Lag no AMD Software, no perfil do CS2." :
       "<b>Sem Reflex:</b> ele é só da NVIDIA. Use o limite de FPS abaixo para segurar o atraso.";
     var extras = [
       reflex,
-      "<b>Maximum FPS In Game: " + (cap ? cap : "0 (sem limite)") + ".</b> " + (cap ? "Com G-Sync ou FreeSync, travar 3 abaixo do monitor mantém o sync ligado sem rasgar a imagem." : "Sem sync, deixe sem limite: mais FPS, menos atraso."),
+      "<b>Maximum FPS In Game: " + (cap ? cap : "0 (sem limite)") + ".</b> " + (cap ? "Com G-Sync ou FreeSync, travar 3 abaixo do monitor mantém o sync ligado sem rasgar a imagem. Medido no vídeo: travar no Hz custa uns 0,7 ms de atraso, bem menos que o V-Sync." : "Sem sync, deixe sem limite. Medido no vídeo: travar no Hz do monitor subiu o atraso de 7,3 para 8 ms."),
       "<b>Display Mode: Fullscreen</b> e <b>Refresh Rate: " + p.hz + " Hz</b>. Confira se o jogo não ficou em 60 Hz.",
       "<b>Resolução:</b> veja a aba <a href=\"#resolucao\" style=\"color:var(--acento)\">Resolução</a>, ela tem o teste completo." + (e.gargalo === "gpu" ? " No seu PC, baixar a resolução é o que mais sobe o FPS." : "")
     ];
